@@ -226,6 +226,18 @@
   .peek.three { width: 260px; margin-left: 30px; }
   .day-empty { font-weight: var(--font-weight-medium); font-size: var(--font-size-16); line-height: 1.2; }
 
+  /* ---------- 12 · Settings (not in Figma yet; built from the concept's rows, chips and sheet) ---------- */
+  .set-row { left: 60px; width: 320px; display: flex; gap: 10px; }
+  .set-row button { height: var(--chip-height); padding: 0 10px; border: 0; border-radius: var(--radius-full); background: var(--chip-bg); color: var(--chip-text); font-size: var(--font-size-12); font-weight: var(--font-weight-medium); cursor: pointer; }
+  .set-row button[aria-checked='true'] { background: var(--chip-bg-selected); font-weight: var(--font-weight-bold); }
+  .set-child { cursor: default; justify-content: flex-start; }
+  .set-meta { left: 60px; font-size: var(--font-size-12); font-weight: var(--font-weight-medium); line-height: 1.2; color: var(--text-inverse-secondary); }
+  .set-link { font-size: var(--font-size-12); }
+  .header-hit { left: 60px; top: 76px; width: 160px; height: 56px; padding: 0; border: 0; background: none; cursor: pointer; z-index: 1; }
+  .sheet-text { margin-top: 12px; font-size: var(--font-size-16); font-weight: var(--font-weight-medium); line-height: 1.2; }
+  .sheet .btn { position: static; margin-top: 20px; }
+  .sheet .btn + .btn { margin-top: 10px; }
+
   /* ---------- 10 · Push reminder ---------- */
   .notif-area { left: 60px; top: 354px; width: 320px; display: flex; flex-direction: column; }
   .notif { position: relative; flex: none; height: 165px; border-radius: var(--radius-card); background: var(--notification-bg); text-align: left; cursor: pointer; line-height: 1.2; animation: notif-in .5s ease-out both; animation-delay: .3s; user-select: none; -webkit-user-select: none; }
@@ -486,6 +498,35 @@
   </div>
 </main>
 
+<!-- ============ 12 · Settings ============ -->
+<main class="screen" id="settings" aria-label="Settings" hidden>
+  <div class="stage">
+    <img class="mascot" src="../assets/mascot/nagadayka-flower.png" alt="" style="left:220px;top:-110px;width:320px;height:320px">
+    <p class="wordmark">nahadayka</p>
+    <p class="tagline">Mom’s AI assistant for<br>everyday routines</p>
+    <h1 class="title" style="top:210px">Settings</h1>
+    <p class="section-label" style="top:258px">Your family</p>
+    <div class="perm set-child" style="top:284px">Teo</div>
+    <button class="link add set-link" type="button" style="top:353px">+ Add another child</button>
+    <p class="section-label" style="top:395px">Permissions</p>
+    <div class="perm" style="top:421px"><span id="s1">Microphone</span><button class="switch" type="button" role="switch" aria-checked="true" aria-labelledby="s1" data-perm="0"></button></div>
+    <div class="perm" style="top:490px"><span id="s2">Notifications</span><button class="switch" type="button" role="switch" aria-checked="true" aria-labelledby="s2" data-perm="1"></button></div>
+    <div class="perm" style="top:559px"><span id="s3">Google Calendar</span><button class="switch" type="button" role="switch" aria-checked="true" aria-labelledby="s3" data-perm="2"></button></div>
+    <p class="section-label" style="top:646px">Remind me before</p>
+    <div class="set-row" id="set-reminder" role="radiogroup" aria-label="Remind me before" style="top:672px"></div>
+    <p class="set-meta" id="set-account" style="top:730px"></p>
+    <button class="link underline set-link" type="button" id="log-out" style="left:60px;top:756px">Log out</button>
+    <button class="link underline set-link" type="button" id="delete-data" style="right:60px;top:756px">Delete my data</button>
+    <div class="sheet-scrim" id="delete-scrim" hidden></div>
+    <div class="sheet" id="delete-sheet" role="alertdialog" aria-modal="true" aria-labelledby="delete-title" aria-describedby="delete-text" tabindex="-1" style="z-index:2" hidden>
+      <h3 class="sheet-title" id="delete-title">Delete all your data?</h3>
+      <p class="sheet-text" id="delete-text">Your tasks and your child’s details will be removed. You can’t undo this.</p>
+      <button class="btn btn-primary" type="button" id="delete-yes">Delete</button>
+      <button class="btn btn-glass" type="button" id="delete-no">Cancel</button>
+    </div>
+  </div>
+</main>
+
 <template id="tabbar-tpl">
   <div class="tabbar" role="navigation" aria-label="Main">
     <button class="tab tab-home" type="button" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11L12 4L20 11V20H14V14H10V20H4Z"/></svg>Home</button>
@@ -518,8 +559,8 @@
 </main>
 
 <script>
-  const screens = ['welcome', 'auth', 'login', 'setup', 'home', 'home-tasks', 'create', 'understand', 'understand-ask', 'review', 'done', 'calendar', 'push'];
-  const hashes = { '#auth': 'auth', '#login': 'login', '#setup': 'setup', '#home': 'home', '#home-tasks': 'home-tasks', '#create': 'create', '#understand': 'understand', '#understand-ask': 'understand-ask', '#review': 'review', '#done': 'done', '#calendar': 'calendar', '#push': 'push', '#push-demo': 'push' };
+  const screens = ['welcome', 'auth', 'login', 'setup', 'home', 'home-tasks', 'create', 'understand', 'understand-ask', 'review', 'done', 'calendar', 'push', 'settings'];
+  const hashes = { '#auth': 'auth', '#login': 'login', '#setup': 'setup', '#home': 'home', '#home-tasks': 'home-tasks', '#create': 'create', '#understand': 'understand', '#understand-ask': 'understand-ask', '#review': 'review', '#done': 'done', '#calendar': 'calendar', '#push': 'push', '#push-demo': 'push', '#settings': 'settings' };
 
   // Prototype navigation: #welcome (default), #auth, #setup, #home (first run, empty) and #home-tasks; the browser Back button goes back a step.
   function route() {
@@ -534,6 +575,7 @@
     if (id !== 'home-tasks') homeToast.classList.add('out');
     if (id === 'calendar') { cal9.all = false; renderCalendar(); }
     if (id === 'push') { pushState.actions = false; renderPush(); }
+    if (id === 'settings') renderSettings();
     reveal(id.startsWith('understand') ? document.getElementById(id) : null);
     fit();
   }
@@ -547,11 +589,12 @@
   // the tab bar is shared by Home (both states), Done, Calendar and the two listening screens (mic = Stop)
   const STOP = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="4"/></svg>';
   const NEXT = { create: '#understand', 'understand-ask': '#review' };   // where Stop leads
-  ['home', 'home-tasks', 'done', 'calendar', 'create', 'understand-ask'].forEach((id) => {
+  ['home', 'home-tasks', 'done', 'calendar', 'create', 'understand-ask', 'settings'].forEach((id) => {
     const stage = document.querySelector('#' + id + ' .stage');
     stage.appendChild(document.getElementById('tabbar-tpl').content.cloneNode(true));
     const home = stage.querySelector('.tab-home'), cal = stage.querySelector('.tab-cal'), mic = stage.querySelector('.mic');
     if (id === 'calendar') { home.removeAttribute('aria-current'); cal.setAttribute('aria-current', 'page'); }
+    if (id === 'settings') home.removeAttribute('aria-current');
     if (NEXT[id]) {
       mic.classList.add('stop');
       mic.dataset.next = NEXT[id];
@@ -1046,13 +1089,55 @@
     delete cal.dataset.touched;
   }));
 
+  // 12 · Settings: the same permissions as in setup, the default reminder, log out and delete data.
+  // Temporary way in from Home (no visual change): tap the header. A visible button still needs a design decision.
+  ['home', 'home-tasks'].forEach((id) => {
+    const hit = document.createElement('button');
+    hit.type = 'button'; hit.className = 'header-hit'; hit.setAttribute('aria-label', 'Settings');
+    hit.addEventListener('click', () => { location.hash = '#settings'; });
+    document.querySelector('#' + id + ' .stage').appendChild(hit);
+  });
+  const setupSwitches = () => [...document.querySelectorAll('#setup .perm .switch')];
+  function renderSettings() {
+    closeDelete();
+    document.querySelectorAll('#settings .switch').forEach((sw) => sw.setAttribute('aria-checked', setupSwitches()[+sw.dataset.perm].getAttribute('aria-checked')));
+    document.getElementById('set-reminder').innerHTML = KINDS.dev.reminders.map((r) =>
+      '<button type="button" role="radio" aria-checked="' + (r === card.reminder) + '">' + r + '</button>').join('');
+    const method = { google: 'Google', apple: 'Apple', email: 'email' }[sessionStorageGet('method') || 'google'];
+    document.getElementById('set-account').textContent = 'Signed in with ' + method;
+  }
+  document.getElementById('set-reminder').addEventListener('click', (e) => {
+    const b = e.target.closest('button');
+    if (b) { card.reminder = b.textContent; renderSettings(); }
+  });
+  const deleteSheet = document.getElementById('delete-sheet'), deleteScrim = document.getElementById('delete-scrim');
+  // the tab bar would shine through the sheet, so it steps aside while the sheet is open
+  const showTabbar = (on) => { const bar = document.querySelector('#settings .tabbar'); if (bar) bar.style.visibility = on ? '' : 'hidden'; };
+  function closeDelete() { deleteSheet.hidden = deleteScrim.hidden = true; showTabbar(true); }
+  document.getElementById('delete-data').addEventListener('click', () => { deleteSheet.hidden = deleteScrim.hidden = false; showTabbar(false); deleteSheet.focus(); });
+  document.getElementById('delete-no').addEventListener('click', closeDelete);
+  deleteScrim.addEventListener('click', closeDelete);
+  addEventListener('keydown', (e) => { if (e.key === 'Escape') closeDelete(); });
+  // in the prototype both lead back to the first screen; deleting also resets the demo data
+  document.getElementById('log-out').addEventListener('click', () => { location.hash = ''; });
+  document.getElementById('delete-yes').addEventListener('click', () => {
+    try { sessionStorage.clear(); } catch (e) {}
+    location.hash = ''; location.reload();
+  });
+
   // permission rows toggle on click anywhere on the row
   document.querySelectorAll('.perm').forEach((row) => {
     const sw = row.querySelector('.switch');
+    if (!sw) return;
     row.addEventListener('click', (e) => { if (e.target !== sw) sw.click(); });
     sw.addEventListener('click', () => {
       sw.setAttribute('aria-checked', sw.getAttribute('aria-checked') !== 'true');
       if (row === cal) { cal.dataset.touched = '1'; syncCalHint(); }
+      if (sw.dataset.perm !== undefined) {   // a switch in Settings: keep setup and the calendar in step
+        const other = setupSwitches()[+sw.dataset.perm];
+        other.setAttribute('aria-checked', sw.getAttribute('aria-checked'));
+        if (sw.dataset.perm === '2') { cal.dataset.touched = '1'; card.connected = sw.getAttribute('aria-checked') === 'true'; syncCalHint(); }
+      }
     });
   });
 

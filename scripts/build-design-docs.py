@@ -37,6 +37,8 @@ SCREENS = [
     ('14-push', 'Push', '#push', ''),
     ('15-push-actions', 'Push, actions', '#push', 'toggleActions()'),
     ('16-log-in', 'Log in', '#login', ''),
+    ('17-settings', 'Settings', '#settings', ''),
+    ('18-settings-delete', 'Settings, delete data', '#settings', "document.getElementById('delete-data').click()"),
 ]
 
 
