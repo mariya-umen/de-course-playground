@@ -224,6 +224,7 @@ branches = [
     ('7', 'Edit the card', ['Any line can change.'], ['Tap a line: a time wheel,', 'or a list of options'], '→ step 7', 'built'),
     ('8', 'Calendar not connected', ['Off in step 3, or Apple /', 'e-mail sign-in.'], ['“Connect Google Calendar”', 'on Done and on the card'], '→ step 8', 'built'),
     ('9', 'Calendar conflict', ['Two events overlap', 'in time.'], ['The card says which', 'event it overlaps'], '→ step 9', 'built'),
+    ('4', 'Settings', ['Tap the header on Home', '(no visible button yet).'], ['Family, permissions, default', 'reminder, log out, delete data'], '→ step 4', 'built'),
     ('9, 10', 'Open an event', ['Tap an event or a push', 'notification.'], ['Opens “Event details”;', 'Save returns to Calendar'], '→ step 9', 'built'),
 ]
 bw = 306

@@ -41,6 +41,8 @@ SCREENS = [
     ('10b-push-actions', '10 · Push, actions', '#push', "toggleActions()"),
     ('10c-push-group', '10 · Push, group', '#push-demo', "document.querySelector('#proto-chips [data-group]').click()"),
     ('11-log-in', '11 · Log in', '#login', ''),
+    ('12a-settings', '12 · Settings', '#settings', ''),
+    ('12b-settings-delete', '12 · Settings, delete data', '#settings', "document.getElementById('delete-data').click()"),
 ]
 
 # Runs inside the prototype: copies the visible screen with its computed styles inlined.
