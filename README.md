@@ -28,6 +28,7 @@ An AI assistant for parents: you say what to remember, it turns the sentence int
 
 - [Design system](docs/design-system.md): colours, typography, component tokens and every screen
 - [Functional map](docs/functional-map.png): the user journey step by step
+- [Screen map](docs/screen-map.md): the new 28-screen flow with copy (December 2026)
 - [Product spec](docs/product-spec.md) (in Ukrainian)
 - [Prototype source](screens/app.html)
 

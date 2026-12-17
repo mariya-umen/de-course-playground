@@ -10,6 +10,8 @@ Visual concept (Figma page «Нагадайка концепт», 15 frames): so
 
 Design values (sizes, stroke widths, spacing, coordinates, radii) are whole numbers only — no decimals or fractions. Round, don't use `0.5`-style values or em fractions.
 
+Language: since 2026-12-17 English is the main language of the project, for all UI copy, wireframes, docs and communication with Maria. The tone rules below still apply in English (second person "you", neutral CTAs such as "Get started"). The approved screen flow is docs/screen-map.md.
+
 Tone of voice in the app (all UI copy, push notifications, errors): friendly and always informal — address the user as «ти» (never «Ви»), short and warm, first person for Нагадайка. Friendly, not familiar: no slang, and button labels stay neutral and clear («Почати», not «Погнали»). Don't overload copy with extra meanings or jokes — if a phrase can be cut without losing meaning, cut it. No jokes about health or in errors/critical messages. When asked to "slightly rewrite" a text, keep its message exact. Approved phrases are not changed without a request. The mascot is called Квітуня; the product is Нагадайка. Details: docs/product-spec.md, section 3.1.
 
 Mascot imagery: no outline/stroke around the 3D flower — it is separated from the background only by a soft shadow (large blur, semi-transparent). Use `assets/mascot/nagadayka-3d-cutout.png` (transparent) on coloured backgrounds, not the white-background original.
