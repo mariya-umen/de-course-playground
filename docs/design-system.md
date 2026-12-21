@@ -6,8 +6,11 @@ One source of truth, in this order: **Figma variables** → [`figma-variables.js
 
 ## Rules
 
-- Solid blue background (`--screen-bg`); the flower photo appears only on the first screen.
-- Dark glass surfaces and orange primary actions. Labels on orange are always light.
+- White screens (`--bg-canvas`); grey surfaces (`--surface-muted`) for Kvitunya’s messages, chips and icon buttons. Reference: Instagram.
+- Lavender 600 is the one accent: buttons, the mic, selected chips and your messages, always with a white label. Pressed is lavender 700.
+- Muted text (`--text-muted`) goes on white only; on grey and tinted surfaces use `--text-secondary`.
+- Category colours are marks (line, ring, dot) and always come with the category name in text.
+- `legacy-*` tokens keep the old prototype readable until its screens are rebuilt on white. Don’t use them in new screens.
 - Headings use Unbounded, everything else Inter.
 - Design values are whole numbers. Screens are mobile only, 440 × 956.
 - The mascot has no outline.
@@ -16,7 +19,7 @@ One source of truth, in this order: **Figma variables** → [`figma-variables.js
 
 ![Colour palettes](design-system/palette.png)
 
-![Surfaces, light text and task categories](design-system/surfaces.png)
+![Semantic roles, light theme](design-system/roles.png)
 
 ## Typography
 
@@ -45,111 +48,184 @@ One source of truth, in this order: **Figma variables** → [`figma-variables.js
 - Radius: `none` 0px, `sm` 6px, `md` 8px, `lg` 12px, `xl` 16px, `card` 10px, `full` 9999px
 - Space scale: 2px, 4px, 6px, 8px, 12px, 16px, 20px, 24px, 32px, 40px, 48px, 64px
 
-## Semantic colours added for the concept
+## Semantic colours
 
-| Token | CSS variable | Value |
-|---|---|---|
-| `border.on-surface-divider` | `--border-on-surface-divider` | `#DDDADA80` |
-| `border.on-surface-input` | `--border-on-surface-input` | `#EEEDEC66` |
-| `text.inverse-muted` | `--text-inverse-muted` | `#F8F7F799` |
-| `text.inverse-placeholder` | `--text-inverse-placeholder` | `#F8F7F7B3` |
-| `text.inverse-inactive` | `--text-inverse-inactive` | `#F8F7F7BF` |
-| `text.inverse-secondary` | `--text-inverse-secondary` | `#F8F7F7CC` |
-| `surface.shade` | `--surface-shade` | `#00000026` |
-| `surface.shade-strong` | `--surface-shade-strong` | `#00000066` |
-| `surface.shade-heavy` | `--surface-shade-heavy` | `#00000099` |
-| `surface.tint` | `--surface-tint` | `#FFFFFF33` |
-| `surface.tint-strong` | `--surface-tint-strong` | `#FFFFFF66` |
-| `surface.tint-heavy` | `--surface-tint-heavy` | `#FFFFFF99` |
-| `surface.shade-hover` | `--surface-shade-hover` | `#00000040` |
-| `surface.shade-medium` | `--surface-shade-medium` | `#00000033` |
-| `surface.shade-toast` | `--surface-shade-toast` | `#00000059` |
-| `surface.tint-cool` | `--surface-tint-cool` | `#F2F5FD33` |
-| `surface.band` | `--surface-band` | `#EEEDEC47` |
-| `surface.track-off` | `--surface-track-off` | `#C2BDBC99` |
+| Token | CSS variable | Light | Dark |
+|---|---|---|---|
+| `bg.canvas` | `--bg-canvas` | `#FFFFFF` | `#221C27` |
+| `bg.raised` | `--bg-raised` | `#FFFFFF` | `#4B4550` |
+| `bg.sunken` | `--bg-sunken` | `#F9F5FC` | `#36303B` |
+| `bg.overlay` | `--bg-overlay` | `#221C2766` | `#00000099` |
+| `surface.muted` | `--surface-muted` | `#EFEBF3` | `#4B4550` |
+| `surface.tint` | `--surface-tint` | `#F3E7FF` | `#4A036F` |
+| `surface.tint-subtle` | `--surface-tint-subtle` | `#FAF4FF` | `#30004A` |
+| `border.subtle` | `--border-subtle` | `#EFEBF3` | `#4B4550` |
+| `border.default` | `--border-default` | `#DDD9E1` | `#615B66` |
+| `border.strong` | `--border-strong` | `#928D97` | `#928D97` |
+| `border.focus` | `--border-focus` | `#9647CD` | `#C68CF3` |
+| `text.primary` | `--text-primary` | `#36303B` | `#F9F5FC` |
+| `text.secondary` | `--text-secondary` | `#4B4550` | `#C6C2CB` |
+| `text.muted` | `--text-muted` | `#77727C` | `#ACA7B1` |
+| `text.disabled` | `--text-disabled` | `#ACA7B1` | `#77727C` |
+| `text.inverse` | `--text-inverse` | `#FFFFFF` | `#221C27` |
+| `text.link` | `--text-link` | `#7A22B0` | `#D9B1FB` |
+| `text.danger` | `--text-danger` | `#A3264C` | `#F9ABB8` |
+| `text.on-accent` | `--text-on-accent` | `#FFFFFF` | `#FFFFFF` |
+| `text.on-danger` | `--text-on-danger` | `#FFFFFF` | `#FFFFFF` |
+| `text.on-tint` | `--text-on-tint` | `#641492` | `#E8CFFE` |
+| `action.primary.default` | `--action-primary-default` | `#9647CD` | `#9647CD` |
+| `action.primary.hover` | `--action-primary-hover` | `#7A22B0` | `#7A22B0` |
+| `action.primary.active` | `--action-primary-active` | `#7A22B0` | `#7A22B0` |
+| `action.primary.disabled` | `--action-primary-disabled` | `#EFEBF3` | `#4B4550` |
+| `action.primary.disabled-text` | `--action-primary-disabled-text` | `#928D97` | `#77727C` |
+| `action.secondary.default` | `--action-secondary-default` | `#EFEBF3` | `#4B4550` |
+| `action.secondary.hover` | `--action-secondary-hover` | `#DDD9E1` | `#615B66` |
+| `action.secondary.active` | `--action-secondary-active` | `#DDD9E1` | `#615B66` |
+| `action.danger.default` | `--action-danger-default` | `#A3264C` | `#A3264C` |
+| `action.danger.hover` | `--action-danger-hover` | `#821539` | `#821539` |
+| `action.danger.active` | `--action-danger-active` | `#821539` | `#821539` |
+| `chat.user-bg` | `--chat-user-bg` | `#9647CD` | `#9647CD` |
+| `chat.user-text` | `--chat-user-text` | `#FFFFFF` | `#FFFFFF` |
+| `chat.assistant-bg` | `--chat-assistant-bg` | `#EFEBF3` | `#4B4550` |
+| `chat.assistant-text` | `--chat-assistant-text` | `#36303B` | `#F9F5FC` |
+| `accent.prepare-bg` | `--accent-prepare-bg` | `#F49CDC` | `#F49CDC` |
+| `accent.prepare-text` | `--accent-prepare-text` | `#36303B` | `#36303B` |
+| `accent.badge` | `--accent-badge` | `#D73F6A` | `#E05B7B` |
+| `status.info.bg-subtle` | `--status-info-bg-subtle` | `#F2F7FE` | `#122030` |
+| `status.info.bg-strong` | `--status-info-bg-strong` | `#6F92BC` | `#6F92BC` |
+| `status.info.border` | `--status-info-border` | `#C3DDFE` | `#334964` |
+| `status.info.text` | `--status-info-text` | `#45607F` | `#9CC7FB` |
+| `status.info.icon` | `--status-info-icon` | `#59779B` | `#86ACDB` |
+| `status.success.bg-subtle` | `--status-success-bg-subtle` | `#F6F8ED` | `#1F2206` |
+| `status.success.bg-strong` | `--status-success-bg-strong` | `#8D9653` | `#8D9653` |
+| `status.success.border` | `--status-success-border` | `#D9E0B4` | `#464C20` |
+| `status.success.text` | `--status-success-text` | `#5C632F` | `#C2CC80` |
+| `status.success.icon` | `--status-success-icon` | `#737A40` | `#A7B166` |
+| `status.warning.bg-subtle` | `--status-warning-bg-subtle` | `#FEF7E1` | `#281E00` |
+| `status.warning.bg-strong` | `--status-warning-bg-strong` | `#A88C2E` | `#A88C2E` |
+| `status.warning.border` | `--status-warning-border` | `#F4D988` | `#574600` |
+| `status.warning.text` | `--status-warning-text` | `#705B0E` | `#E3C150` |
+| `status.warning.icon` | `--status-warning-icon` | `#8A721D` | `#C5A63F` |
+| `status.danger.bg-subtle` | `--status-danger-bg-subtle` | `#FEF4F5` | `#410016` |
+| `status.danger.bg-strong` | `--status-danger-bg-strong` | `#E05B7B` | `#E05B7B` |
+| `status.danger.border` | `--status-danger-border` | `#FFCBD3` | `#821539` |
+| `status.danger.text` | `--status-danger-text` | `#A3264C` | `#F9ABB8` |
+| `status.danger.icon` | `--status-danger-icon` | `#D73F6A` | `#EE8499` |
+| `category.development.line` | `--category-development-line` | `#B468EB` | `#C68CF3` |
+| `category.development.bg` | `--category-development-bg` | `#FAF4FF` | `#30004A` |
+| `category.development.text` | `--category-development-text` | `#641492` | `#E8CFFE` |
+| `category.daily.line` | `--category-daily-line` | `#E3C150` | `#E3C150` |
+| `category.daily.bg` | `--category-daily-bg` | `#FEF7E1` | `#281E00` |
+| `category.daily.text` | `--category-daily-text` | `#574600` | `#F4D988` |
+| `category.health.line` | `--category-health-line` | `#A7B166` | `#A7B166` |
+| `category.health.bg` | `--category-health-bg` | `#F6F8ED` | `#1F2206` |
+| `category.health.text` | `--category-health-text` | `#464C20` | `#D9E0B4` |
+| `category.appointment.line` | `--category-appointment-line` | `#F49CDC` | `#F49CDC` |
+| `category.appointment.bg` | `--category-appointment-bg` | `#FFF3FB` | `#301329` |
+| `category.appointment.text` | `--category-appointment-text` | `#633557` | `#FDC8ED` |
+| `legacy.screen` | `--legacy-screen` | `#7A22B0` | `#7A22B0` |
+| `legacy.text-inverse-muted` | `--legacy-text-inverse-muted` | `#FFFFFF99` | `#FFFFFF99` |
+| `legacy.text-inverse-placeholder` | `--legacy-text-inverse-placeholder` | `#FFFFFFB3` | `#FFFFFFB3` |
+| `legacy.text-inverse-inactive` | `--legacy-text-inverse-inactive` | `#FFFFFFBF` | `#FFFFFFBF` |
+| `legacy.text-inverse-secondary` | `--legacy-text-inverse-secondary` | `#FFFFFFCC` | `#FFFFFFCC` |
+| `legacy.shade` | `--legacy-shade` | `#30004A26` | `#30004A26` |
+| `legacy.shade-hover` | `--legacy-shade-hover` | `#30004A40` | `#30004A40` |
+| `legacy.shade-medium` | `--legacy-shade-medium` | `#30004A33` | `#30004A33` |
+| `legacy.shade-strong` | `--legacy-shade-strong` | `#30004A66` | `#30004A66` |
+| `legacy.shade-heavy` | `--legacy-shade-heavy` | `#30004A99` | `#30004A99` |
+| `legacy.shade-toast` | `--legacy-shade-toast` | `#30004A59` | `#30004A59` |
+| `legacy.tint` | `--legacy-tint` | `#FFFFFF33` | `#FFFFFF33` |
+| `legacy.tint-strong` | `--legacy-tint-strong` | `#FFFFFF66` | `#FFFFFF66` |
+| `legacy.tint-heavy` | `--legacy-tint-heavy` | `#FFFFFF99` | `#FFFFFF99` |
+| `legacy.tint-cool` | `--legacy-tint-cool` | `#FAF4FF33` | `#FAF4FF33` |
+| `legacy.band` | `--legacy-band` | `#FFFFFF47` | `#FFFFFF47` |
+| `legacy.track-off` | `--legacy-track-off` | `#C6C2CB99` | `#C6C2CB99` |
+| `legacy.on-surface-divider` | `--legacy-on-surface-divider` | `#FFFFFF59` | `#FFFFFF59` |
+| `legacy.on-surface-input` | `--legacy-on-surface-input` | `#FFFFFF66` | `#FFFFFF66` |
+| `legacy.chip-selected` | `--legacy-chip-selected` | `#4A036F` | `#4A036F` |
 
 ## Component tokens
 
 | Token | CSS variable | Points to | Value |
 |---|---|---|---|
-| `button.primary.bg.default` | `--button-primary-bg-default` | `semantic.action.primary.default` | `#F7611A` |
-| `button.primary.bg.hover` | `--button-primary-bg-hover` | `semantic.action.primary.hover` | `#E35004` |
-| `button.primary.bg.active` | `--button-primary-bg-active` | `semantic.action.primary.active` | `#B53F02` |
-| `button.primary.bg.disabled` | `--button-primary-bg-disabled` | `semantic.action.primary.disabled` | `#EEEDEC` |
-| `button.primary.text` | `--button-primary-text` | `primitives.neutral.50` | `#F8F7F7` |
-| `button.primary.text.disabled` | `--button-primary-text-disabled` | `semantic.text.disabled` | `#A49B98` |
-| `button.secondary.bg.default` | `--button-secondary-bg-default` | `semantic.action.secondary.default` | `#FFFFFF` |
-| `button.secondary.bg.hover` | `--button-secondary-bg-hover` | `semantic.action.secondary.hover` | `#EEEDEC` |
-| `button.secondary.bg.active` | `--button-secondary-bg-active` | `semantic.action.secondary.active` | `#DDDADA` |
-| `button.secondary.border` | `--button-secondary-border` | `semantic.border.default` | `#C2BDBC` |
-| `button.secondary.text` | `--button-secondary-text` | `semantic.text.primary` | `#2B2827` |
-| `button.ghost.text` | `--button-ghost-text` | `semantic.text.primary` | `#2B2827` |
-| `button.ghost.bg.hover` | `--button-ghost-bg-hover` | `semantic.bg.raised` | `#EEEDEC` |
-| `button.danger.bg.default` | `--button-danger-bg-default` | `semantic.action.danger.default` | `#F23D3D` |
-| `button.danger.bg.hover` | `--button-danger-bg-hover` | `semantic.action.danger.hover` | `#E51010` |
-| `button.danger.bg.active` | `--button-danger-bg-active` | `semantic.action.danger.active` | `#BE0E0E` |
-| `button.danger.text` | `--button-danger-text` | `semantic.text.on-danger` | `#0A0B0F` |
-| `button.glass.bg` | `--button-glass-bg` | `semantic.surface.shade` | `#00000026` |
-| `button.glass.bg-hover` | `--button-glass-bg-hover` | `semantic.surface.shade-hover` | `#00000040` |
-| `button.glass.text` | `--button-glass-text` | `semantic.text.inverse` | `#F8F7F7` |
-| `button.tint.bg` | `--button-tint-bg` | `semantic.surface.tint-strong` | `#FFFFFF66` |
-| `button.tint.text` | `--button-tint-text` | `semantic.text.inverse` | `#F8F7F7` |
+| `button.primary.bg.default` | `--button-primary-bg-default` | `semantic.action.primary.default` | `#9647CD` |
+| `button.primary.bg.hover` | `--button-primary-bg-hover` | `semantic.action.primary.hover` | `#7A22B0` |
+| `button.primary.bg.active` | `--button-primary-bg-active` | `semantic.action.primary.active` | `#7A22B0` |
+| `button.primary.bg.disabled` | `--button-primary-bg-disabled` | `semantic.action.primary.disabled` | `#EFEBF3` |
+| `button.primary.text` | `--button-primary-text` | `semantic.text.on-accent` | `#FFFFFF` |
+| `button.secondary.bg.default` | `--button-secondary-bg-default` | `semantic.action.secondary.default` | `#EFEBF3` |
+| `button.secondary.bg.hover` | `--button-secondary-bg-hover` | `semantic.action.secondary.hover` | `#DDD9E1` |
+| `button.secondary.bg.active` | `--button-secondary-bg-active` | `semantic.action.secondary.active` | `#DDD9E1` |
+| `button.secondary.border` | `--button-secondary-border` | `semantic.border.default` | `#DDD9E1` |
+| `button.secondary.text` | `--button-secondary-text` | `semantic.text.primary` | `#36303B` |
+| `button.ghost.text` | `--button-ghost-text` | `semantic.text.primary` | `#36303B` |
+| `button.ghost.bg.hover` | `--button-ghost-bg-hover` | `semantic.surface.muted` | `#EFEBF3` |
+| `button.danger.bg.default` | `--button-danger-bg-default` | `semantic.action.danger.default` | `#A3264C` |
+| `button.danger.bg.hover` | `--button-danger-bg-hover` | `semantic.action.danger.hover` | `#821539` |
+| `button.danger.bg.active` | `--button-danger-bg-active` | `semantic.action.danger.active` | `#821539` |
+| `button.danger.text` | `--button-danger-text` | `semantic.text.on-danger` | `#FFFFFF` |
+| `button.glass.bg` | `--button-glass-bg` | `semantic.legacy.shade` | `#30004A26` |
+| `button.glass.bg-hover` | `--button-glass-bg-hover` | `semantic.legacy.shade-hover` | `#30004A40` |
+| `button.glass.text` | `--button-glass-text` | `semantic.text.inverse` | `#FFFFFF` |
+| `button.tint.bg` | `--button-tint-bg` | `semantic.legacy.tint-strong` | `#FFFFFF66` |
+| `button.tint.text` | `--button-tint-text` | `semantic.text.inverse` | `#FFFFFF` |
 | `button.height` | `--button-height` | — | `59px` |
 | `button.height-compact` | `--button-height-compact` | — | `39px` |
 | `button.width` | `--button-width` | — | `320px` |
 | `button.radius` | `--button-radius` | `primitives.radius.full` | `9999px` |
-| `input.bg` | `--input-bg` | `semantic.bg.elevated` | `#FFFFFF` |
-| `input.border.default` | `--input-border-default` | `semantic.border.default` | `#C2BDBC` |
-| `input.border.focus` | `--input-border-focus` | `semantic.border.focus` | `#F7611A` |
-| `input.border.error` | `--input-border-error` | `semantic.action.danger.default` | `#F23D3D` |
-| `input.text` | `--input-text` | `semantic.text.primary` | `#2B2827` |
-| `input.placeholder` | `--input-placeholder` | `semantic.text.muted` | `#877B78` |
-| `card.bg` | `--card-bg` | `semantic.bg.elevated` | `#FFFFFF` |
-| `card.border` | `--card-border` | `semantic.border.subtle` | `#DDDADA` |
+| `input.bg` | `--input-bg` | `semantic.bg.raised` | `#FFFFFF` |
+| `input.border.default` | `--input-border-default` | `semantic.border.default` | `#DDD9E1` |
+| `input.border.focus` | `--input-border-focus` | `semantic.border.focus` | `#9647CD` |
+| `input.border.error` | `--input-border-error` | `semantic.action.danger.default` | `#A3264C` |
+| `input.text` | `--input-text` | `semantic.text.primary` | `#36303B` |
+| `input.placeholder` | `--input-placeholder` | `semantic.text.muted` | `#77727C` |
+| `card.bg` | `--card-bg` | `semantic.bg.raised` | `#FFFFFF` |
+| `card.border` | `--card-border` | `semantic.border.default` | `#DDD9E1` |
 | `screen.width` | `--screen-width` | — | `440px` |
 | `screen.height` | `--screen-height` | — | `956px` |
 | `screen.margin` | `--screen-margin` | — | `60px` |
-| `screen.bg` | `--screen-bg` | `semantic.status.info.bg-strong` | `#4C7DFF` |
-| `header.tagline` | `--header-tagline` | `semantic.text.inverse-muted` | `#F8F7F799` |
-| `task-card.bg` | `--task-card-bg` | `semantic.surface.shade` | `#00000026` |
+| `screen.bg` | `--screen-bg` | `semantic.bg.canvas` | `#FFFFFF` |
+| `header.tagline` | `--header-tagline` | `semantic.legacy.text-inverse-muted` | `#FFFFFF99` |
+| `task-card.bg` | `--task-card-bg` | `semantic.legacy.shade` | `#30004A26` |
 | `task-card.radius` | `--task-card-radius` | `primitives.radius.card` | `10px` |
 | `task-card.radius-open` | `--task-card-radius-open` | `primitives.radius.md` | `8px` |
 | `task-card.height` | `--task-card-height` | — | `79px` |
 | `task-card.accent-width` | `--task-card-accent-width` | — | `4px` |
-| `task-card.divider` | `--task-card-divider` | `semantic.border.on-surface-divider` | `#DDDADA80` |
-| `category.development` | `--category-development` | `semantic.status.info.icon` | `#013CDF` |
-| `category.daily` | `--category-daily` | `semantic.status.warning.icon` | `#E08E0B` |
-| `category.health` | `--category-health` | `semantic.status.success.icon` | `#1FB862` |
-| `category.appointment` | `--category-appointment` | `semantic.status.danger.border` | `#F4BDBD` |
-| `chip.bg` | `--chip-bg` | `semantic.surface.tint` | `#FFFFFF33` |
-| `chip.bg-selected` | `--chip-bg-selected` | `semantic.status.info.icon` | `#013CDF` |
-| `chip.text` | `--chip-text` | `semantic.text.inverse` | `#F8F7F7` |
+| `task-card.divider` | `--task-card-divider` | `semantic.legacy.on-surface-divider` | `#FFFFFF59` |
+| `category.development` | `--category-development` | `semantic.category.development.line` | `#B468EB` |
+| `category.daily` | `--category-daily` | `semantic.category.daily.line` | `#E3C150` |
+| `category.health` | `--category-health` | `semantic.category.health.line` | `#A7B166` |
+| `category.appointment` | `--category-appointment` | `semantic.category.appointment.line` | `#F49CDC` |
+| `chip.bg` | `--chip-bg` | `semantic.surface.muted` | `#EFEBF3` |
+| `chip.bg-selected` | `--chip-bg-selected` | `semantic.action.primary.default` | `#9647CD` |
+| `chip.text` | `--chip-text` | `semantic.text.primary` | `#36303B` |
 | `chip.height` | `--chip-height` | — | `26px` |
-| `toggle.track-on` | `--toggle-track-on` | `semantic.action.primary.default` | `#F7611A` |
-| `toggle.track-off` | `--toggle-track-off` | `semantic.surface.track-off` | `#C2BDBC99` |
+| `chip.text-selected` | `--chip-text-selected` | `semantic.text.on-accent` | `#FFFFFF` |
+| `toggle.track-on` | `--toggle-track-on` | `semantic.action.primary.default` | `#9647CD` |
+| `toggle.track-off` | `--toggle-track-off` | `semantic.border.default` | `#DDD9E1` |
 | `toggle.knob` | `--toggle-knob` | `primitives.white` | `#FFFFFF` |
 | `toggle.knob-shadow` | `--toggle-knob-shadow` | — | `0 1px 2px #0000002E` |
-| `field.underline` | `--field-underline` | `semantic.border.on-surface-input` | `#EEEDEC66` |
-| `field.placeholder` | `--field-placeholder` | `semantic.text.inverse-placeholder` | `#F8F7F7B3` |
-| `tabbar.bg` | `--tabbar-bg` | `semantic.surface.shade` | `#00000026` |
+| `field.underline` | `--field-underline` | `semantic.legacy.on-surface-input` | `#FFFFFF66` |
+| `field.placeholder` | `--field-placeholder` | `semantic.legacy.text-inverse-placeholder` | `#FFFFFFB3` |
+| `tabbar.bg` | `--tabbar-bg` | `semantic.legacy.shade` | `#30004A26` |
 | `tabbar.height` | `--tabbar-height` | — | `79px` |
-| `tabbar.text` | `--tabbar-text` | `semantic.text.inverse` | `#F8F7F7` |
-| `tabbar.text-inactive` | `--tabbar-text-inactive` | `semantic.text.inverse-inactive` | `#F8F7F7BF` |
-| `mic.bg` | `--mic-bg` | `semantic.action.primary.default` | `#F7611A` |
+| `tabbar.text` | `--tabbar-text` | `semantic.text.inverse` | `#FFFFFF` |
+| `tabbar.text-inactive` | `--tabbar-text-inactive` | `semantic.legacy.text-inverse-inactive` | `#FFFFFFBF` |
+| `mic.bg` | `--mic-bg` | `semantic.action.primary.default` | `#9647CD` |
 | `mic.size` | `--mic-size` | — | `80px` |
-| `mic.halo` | `--mic-halo` | `semantic.surface.tint-strong` | `#FFFFFF66` |
+| `mic.halo` | `--mic-halo` | `semantic.surface.tint` | `#F3E7FF` |
 | `mic.halo-size` | `--mic-halo-size` | — | `100px` |
-| `mic.shadow` | `--mic-shadow` | — | `0 8px 24px #00000040` |
-| `toast.bg` | `--toast-bg` | `semantic.surface.shade-toast` | `#00000059` |
-| `sheet.bg` | `--sheet-bg` | `semantic.surface.shade-strong` | `#00000066` |
+| `mic.shadow` | `--mic-shadow` | — | `0 12px 24px #7A22B04D` |
+| `toast.bg` | `--toast-bg` | `semantic.legacy.shade-toast` | `#30004A59` |
+| `sheet.bg` | `--sheet-bg` | `semantic.legacy.shade-strong` | `#30004A66` |
 | `sheet.blur` | `--sheet-blur` | — | `4px` |
-| `sheet.close-bg` | `--sheet-close-bg` | `semantic.surface.shade-medium` | `#00000033` |
-| `wheel.band` | `--wheel-band` | `semantic.surface.band` | `#EEEDEC47` |
-| `notification.bg` | `--notification-bg` | `semantic.surface.shade-heavy` | `#00000099` |
-| `notification.action-bg` | `--notification-action-bg` | `semantic.surface.tint-cool` | `#F2F5FD33` |
-| `notification.text-secondary` | `--notification-text-secondary` | `semantic.text.inverse-secondary` | `#F8F7F7CC` |
-| `calendar.dot` | `--calendar-dot` | `semantic.status.warning.bg-subtle` | `#FCF8F3` |
-| `calendar.day-selected` | `--calendar-day-selected` | `semantic.action.primary.default` | `#F7611A` |
+| `sheet.close-bg` | `--sheet-close-bg` | `semantic.legacy.shade-medium` | `#30004A33` |
+| `wheel.band` | `--wheel-band` | `semantic.legacy.band` | `#FFFFFF47` |
+| `notification.bg` | `--notification-bg` | `semantic.legacy.shade-heavy` | `#30004A99` |
+| `notification.action-bg` | `--notification-action-bg` | `semantic.legacy.tint-cool` | `#FAF4FF33` |
+| `notification.text-secondary` | `--notification-text-secondary` | `semantic.legacy.text-inverse-secondary` | `#FFFFFFCC` |
+| `calendar.dot` | `--calendar-dot` | `semantic.accent.prepare-bg` | `#F49CDC` |
+| `calendar.day-selected` | `--calendar-day-selected` | `semantic.action.primary.default` | `#9647CD` |
 | `calendar.day-size` | `--calendar-day-size` | — | `30px` |
 
 ## Figma components

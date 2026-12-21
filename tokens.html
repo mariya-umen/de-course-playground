@@ -71,7 +71,7 @@
     border: 1px solid var(--border-subtle);
     border-radius: var(--radius-md);
     overflow: hidden;
-    background: var(--bg-elevated);
+    background: var(--bg-raised);
   }
   .swatch .chip {
     height: 56px;
@@ -101,7 +101,7 @@
     border-radius: var(--radius-full);
     padding: var(--space-6) var(--space-12);
     font-size: 12px;
-    background: var(--bg-elevated);
+    background: var(--bg-raised);
   }
   .chip-pill .dot {
     width: 14px;
@@ -119,7 +119,7 @@
     border: 1px solid var(--border-subtle);
     border-radius: var(--radius-lg);
     padding: var(--space-16);
-    background: var(--bg-elevated);
+    background: var(--bg-raised);
   }
   .panel[data-active="true"] {
     border-color: var(--border-focus);
@@ -303,12 +303,13 @@
 <script>
 (function () {
   const PRIMITIVE_PALETTES = {
-    neutral: ['50','100','200','300','400','500','600','700','800','900','950'],
-    primary: ['50','100','200','300','400','500','600','700','800','900','950'],
-    info: ['50','100','200','300','400','500','600','700','800','900','950'],
-    success: ['50','100','200','300','400','500','600','700','800','900','950'],
-    warning: ['50','100','200','300','400','500','600','700','800','900','950'],
-    danger: ['50','100','200','300','400','500','600','700','800','900','950'],
+    lavender: ['50','100','200','300','400','500','600','700','800','900','950'],
+    plum: ['50','100','200','300','400','500','600','700','800','900','950'],
+    sky: ['50','100','200','300','400','500','600','700','800','900','950'],
+    meadow: ['50','100','200','300','400','500','600','700','800','900','950'],
+    blush: ['50','100','200','300','400','500','600','700','800','900','950'],
+    sunny: ['50','100','200','300','400','500','600','700','800','900','950'],
+    berry: ['50','100','200','300','400','500','600','700','800','900','950'],
   };
   const PRIMITIVE_SINGLES = ['white', 'black'];
   const PRIMITIVE_DIMENSIONS = [
@@ -318,29 +319,36 @@
   ];
 
   const SEMANTIC_GROUPS = {
-    bg: ['bg-canvas', 'bg-elevated', 'bg-raised', 'bg-sunken', 'bg-overlay'],
-    border: ['border-subtle', 'border-default', 'border-strong', 'border-focus', 'border-on-surface-divider', 'border-on-surface-input'],
-    surface: ['surface-shade', 'surface-shade-strong', 'surface-shade-heavy', 'surface-tint', 'surface-tint-strong', 'surface-tint-heavy', 'surface-shade-hover', 'surface-shade-medium', 'surface-shade-toast', 'surface-tint-cool', 'surface-band', 'surface-track-off'],
-    text: ['text-primary', 'text-secondary', 'text-muted', 'text-disabled', 'text-inverse', 'text-link', 'text-danger', 'text-on-accent', 'text-on-danger', 'text-inverse-muted', 'text-inverse-placeholder', 'text-inverse-inactive', 'text-inverse-secondary'],
-    action: ['action-primary-default', 'action-primary-hover', 'action-primary-active', 'action-primary-disabled', 'action-secondary-default', 'action-secondary-hover', 'action-secondary-active', 'action-danger-default', 'action-danger-hover', 'action-danger-active'],
+    bg: ['bg-canvas', 'bg-raised', 'bg-sunken', 'bg-overlay'],
+    surface: ['surface-muted', 'surface-tint', 'surface-tint-subtle'],
+    border: ['border-subtle', 'border-default', 'border-strong', 'border-focus'],
+    text: ['text-primary', 'text-secondary', 'text-muted', 'text-disabled', 'text-inverse', 'text-link', 'text-danger', 'text-on-accent', 'text-on-danger', 'text-on-tint'],
+    action: ['action-primary-default', 'action-primary-hover', 'action-primary-active', 'action-primary-disabled', 'action-primary-disabled-text', 'action-secondary-default', 'action-secondary-hover', 'action-secondary-active', 'action-danger-default', 'action-danger-hover', 'action-danger-active'],
+    chat: ['chat-user-bg', 'chat-user-text', 'chat-assistant-bg', 'chat-assistant-text'],
+    accent: ['accent-prepare-bg', 'accent-prepare-text', 'accent-badge'],
     status: ['status-info-bg-subtle', 'status-info-bg-strong', 'status-info-border', 'status-info-text', 'status-info-icon', 'status-success-bg-subtle', 'status-success-bg-strong', 'status-success-border', 'status-success-text', 'status-success-icon', 'status-warning-bg-subtle', 'status-warning-bg-strong', 'status-warning-border', 'status-warning-text', 'status-warning-icon', 'status-danger-bg-subtle', 'status-danger-bg-strong', 'status-danger-border', 'status-danger-text', 'status-danger-icon'],
+    category: ['category-development-line', 'category-development-bg', 'category-development-text', 'category-daily-line', 'category-daily-bg', 'category-daily-text', 'category-health-line', 'category-health-bg', 'category-health-text', 'category-appointment-line', 'category-appointment-bg', 'category-appointment-text'],
+    legacy: ['legacy-screen', 'legacy-chip-selected', 'legacy-shade', 'legacy-shade-hover', 'legacy-shade-medium', 'legacy-shade-strong', 'legacy-shade-heavy', 'legacy-shade-toast', 'legacy-tint', 'legacy-tint-strong', 'legacy-tint-heavy', 'legacy-tint-cool', 'legacy-band', 'legacy-track-off', 'legacy-on-surface-divider', 'legacy-on-surface-input', 'legacy-text-inverse-muted', 'legacy-text-inverse-placeholder', 'legacy-text-inverse-inactive', 'legacy-text-inverse-secondary'],
   };
 
   const CONTRAST_PAIRS = [
-    { label: 'Застосунок: світлий текст / синє тло', fg: 'text-inverse', bg: 'screen-bg' },
-    { label: 'Застосунок: світлий текст / помаранчева кнопка', fg: 'button-primary-text', bg: 'button-primary-bg-default' },
-    { label: 'Основний текст / canvas', fg: 'text-primary', bg: 'bg-canvas' },
-    { label: 'Основний текст / elevated', fg: 'text-primary', bg: 'bg-elevated' },
-    { label: 'Другорядний текст / canvas', fg: 'text-secondary', bg: 'bg-canvas' },
-    { label: 'Приглушений текст / canvas', fg: 'text-muted', bg: 'bg-canvas' },
-    { label: 'Посилання / canvas', fg: 'text-link', bg: 'bg-canvas' },
-    { label: 'Текст помилки / canvas', fg: 'text-danger', bg: 'bg-canvas' },
-    { label: 'Текст на accent-кнопці', fg: 'text-on-accent', bg: 'action-primary-default' },
-    { label: 'Текст на danger-кнопці', fg: 'text-on-danger', bg: 'action-danger-default' },
-    { label: 'Info: текст / bg-subtle', fg: 'status-info-text', bg: 'status-info-bg-subtle' },
-    { label: 'Success: текст / bg-subtle', fg: 'status-success-text', bg: 'status-success-bg-subtle' },
-    { label: 'Warning: текст / bg-subtle', fg: 'status-warning-text', bg: 'status-warning-bg-subtle' },
-    { label: 'Danger: текст / bg-subtle', fg: 'status-danger-text', bg: 'status-danger-bg-subtle' },
+    { label: 'Text / screen', fg: 'text-primary', bg: 'bg-canvas' },
+    { label: 'Secondary text / screen', fg: 'text-secondary', bg: 'bg-canvas' },
+    { label: 'Muted text / screen', fg: 'text-muted', bg: 'bg-canvas' },
+    { label: 'Text / grey surface', fg: 'text-primary', bg: 'surface-muted' },
+    { label: 'Link / screen', fg: 'text-link', bg: 'bg-canvas' },
+    { label: 'Error text / screen', fg: 'text-danger', bg: 'bg-canvas' },
+    { label: 'Button label / button', fg: 'button-primary-text', bg: 'button-primary-bg-default' },
+    { label: 'Your message', fg: 'chat-user-text', bg: 'chat-user-bg' },
+    { label: 'Kvitunya’s message', fg: 'chat-assistant-text', bg: 'chat-assistant-bg' },
+    { label: 'To prepare', fg: 'accent-prepare-text', bg: 'accent-prepare-bg' },
+    { label: 'Text / soft purple', fg: 'text-on-tint', bg: 'surface-tint' },
+    { label: 'Delete button', fg: 'text-on-danger', bg: 'action-danger-default' },
+    { label: 'Info: text / bg-subtle', fg: 'status-info-text', bg: 'status-info-bg-subtle' },
+    { label: 'Success: text / bg-subtle', fg: 'status-success-text', bg: 'status-success-bg-subtle' },
+    { label: 'Warning: text / bg-subtle', fg: 'status-warning-text', bg: 'status-warning-bg-subtle' },
+    { label: 'Danger: text / bg-subtle', fg: 'status-danger-text', bg: 'status-danger-bg-subtle' },
+    { label: 'Old prototype: white text / its screen', fg: 'text-inverse', bg: 'legacy-screen' },
   ];
 
   function cssVar(name) { return `var(--${name})`; }
