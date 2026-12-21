@@ -20,7 +20,7 @@ Reference: [Stoic, journal & habit tracker](https://apps.apple.com/ua/app/journa
 
 **What stays Nahadayka's own:** voice instead of forms, the AI event card, categories and children, advance hints on what to do before an event, sync with Google Calendar.
 
-Sample data on the screens: Olya, her children Teo (5) and Mia (2); the mascot is Kvitunya.
+Sample data on the screens: Maria, her children Teo (5) and Mia (2); the mascot is Kvitunya.
 
 ## A · Start and sign-up
 
@@ -42,14 +42,14 @@ Sample data on the screens: Olya, her children Teo (5) and Mia (2); the mascot i
 - Title: Your email
 - Text: I'll send you a sign-in link. No password needed.
 - Field: email · Button: Send link
-- Second state: **Check your email.** The email is on its way to olya@example.com. Open it on this phone and I'll let you in. · Link: Send again
+- Second state: **Check your email.** The email is on its way to maria@example.com. Open it on this phone and I'll let you in. · Link: Send again
 
 ## B · Short onboarding (one question per screen, 6 steps)
 
 **4. What's your name** → "Next" → 5
 - Title: Hi! What's your name?
 - Text: That's what I'll call you in reminders.
-- Field: Olya · Button: Next
+- Field: Maria · Button: Next
 - Note: like Stoic, one question, progress at the top, no long forms.
 
 **5. Your family** → "Next" → 6
@@ -74,7 +74,7 @@ Sample data on the screens: Olya, her children Teo (5) and Mia (2); the mascot i
 - Title: Connect Google Calendar
 - Text: Events you create here show up in your calendar, and what matters from your calendar shows up here.
 - Button: Connect Google Calendar · Link: Later
-- Note: after a Google sign-in it already says "Connected: olya@gmail.com" with a "Next" button.
+- Note: after a Google sign-in it already says "Connected: maria@example.com" with a "Next" button.
 
 **9. Microphone and notifications** → "Allow" → system prompts → 10
 - Title: Two more permissions
@@ -84,7 +84,7 @@ Sample data on the screens: Olya, her children Teo (5) and Mia (2); the mascot i
 - Button: Allow · Link: Not now
 
 **10. Your plan is ready** → "Let's start" → 11
-- Title: All set, Olya! Here's how we'll work together
+- Title: All set, Maria! Here's how we'll work together
 - 08:00 · Plan for the day and what to prepare
 - During the day · Tell me what to remember
 - In advance · I'll remind you to book or buy
@@ -94,7 +94,7 @@ Sample data on the screens: Olya, her children Teo (5) and Mia (2); the mascot i
 ## C · Today, calendar, event and quick edit
 
 **11. Today (home)** → event → 15 · hold → 16 · mic → 13
-- Date: Tuesday, December 17 · Title: Good morning, Olya
+- Date: Tuesday, December 17 · Title: Good morning, Maria
 - Summary card: **3 events today.** Don't forget: sports kit for football.
 - Events: 08:30 Kindergarten · Mia · 16:00 Speech therapist · Teo · 17:00 Football · Teo (To prepare: kit, water)
 - Card: Tonight at 21:00 I'll invite you to look back on the day.
@@ -138,7 +138,7 @@ Sample data on the screens: Olya, her children Teo (5) and Mia (2); the mascot i
 
 **17. Sync** (from the profile or step 8)
 - Title: Google Calendar
-- Connected: olya@gmail.com · Last synced 2 min ago
+- Connected: maria@example.com · Last synced 2 min ago
 - Calendars to show: Family · Work (off) · Holidays in Ukraine
 - Save new events to: Family · Two-way sync: Changes here and in Google stay in step
 - Button: Sync now · Link: Disconnect Google Calendar
@@ -160,7 +160,7 @@ Sample data on the screens: Olya, her children Teo (5) and Mia (2); the mascot i
 - Note: what to do before an event: 2 weeks ahead, book; a day ahead, buy or pack; an hour ahead, time to leave.
 
 **20. Morning summary** → push at 08:00 → this screen · "Got it" → 11
-- Push: **Good morning, Olya!** 3 events today, and Teo's football kit to pack.
+- Push: **Good morning, Maria!** 3 events today, and Teo's football kit to pack.
 - Title: Your day · the day's events
 - To prepare today: Kit and water for Teo
 - Coming up: Mia's vaccination on January 20: not booked yet.
@@ -175,7 +175,7 @@ Sample data on the screens: Olya, her children Teo (5) and Mia (2); the mascot i
 ## F · Daily reflection (three short steps in the evening)
 
 **22. How are you today** → push at 21:00 or the Reflection tab → 23
-- Title: How was your day, Olya?
+- Title: How was your day, Maria?
 - Mood scale 1–5 (five Kvitunyas, from Hard to Great)
 - What affected it most? Kids · Work · Sleep · Health · Me time
 - Button: Next
@@ -208,7 +208,7 @@ Sample data on the screens: Olya, her children Teo (5) and Mia (2); the mascot i
 ## G · Profile
 
 **27. Profile** → Family → 28 · Google → 17
-- Olya · olya@gmail.com
+- Maria · maria@example.com
 - Family: Teo, Mia · Daily rhythm: 08:00 · 21:00 · Sun · Remind me ahead: 1 hour · What to keep on top of: 5 topics
 - Google Calendar: Connected · Notifications and microphone · Language: English · Privacy and data (holds account deletion)
 - Link: Log out
