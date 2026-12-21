@@ -29,7 +29,7 @@ One source of truth, in this order: **Figma variables** → [`figma-variables.js
 | Text style | Family | Weight | Size | Line height | Letter spacing | Used for |
 |---|---|---|---|---|---|---|
 | `display` | Unbounded | medium | 26 | 100% | 2% | Welcome headline |
-| `title` | Unbounded | regular | 26 | 100% | 2% | Screen titles |
+| `title` | Unbounded | medium | 26 | 100% | 2% | Screen titles |
 | `section` | Unbounded | regular | 16 | 100% | 2% | Section heading |
 | `card-title` | Unbounded | extrabold | 16 | 100% | 2% | Card titles, month, sheet title |
 | `wordmark` | Unbounded | bold | 16 | 90% | 2% | Header wordmark |
