@@ -72,16 +72,15 @@ def sheet(name, width, body):
     page = f'''<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="{css}">
 <style>
   * {{ box-sizing: border-box; margin: 0; }}
-  body {{ width: {width}px; overflow: hidden; padding: 32px; font: var(--font-weight-medium) var(--font-size-12)/1.4 var(--font-family-sans); color: var(--neutral-900); background: var(--white); }}
+  body {{ width: {width}px; overflow: hidden; padding: 32px; font: var(--font-weight-medium) var(--font-size-12)/1.4 var(--font-family-sans); color: var(--text-primary); background: var(--bg-canvas); }}
   h2 {{ font: var(--font-weight-bold) var(--font-size-13)/1 var(--font-family-sans); text-transform: uppercase; letter-spacing: 1px; margin: 0 0 12px; }}
   .row {{ display: flex; gap: 8px; margin-bottom: 20px; }}
   .sw {{ width: 78px; }}
-  .sw i {{ display: block; height: 56px; border-radius: var(--radius-md); border: 1px solid var(--neutral-200); }}
+  .sw i {{ display: block; height: 56px; border-radius: var(--radius-md); border: 1px solid var(--border-default); }}
   .sw b {{ display: block; margin-top: 4px; font-weight: var(--font-weight-semibold); }}
-  .sw span {{ color: var(--neutral-600); }}
-  .blue {{ background: var(--screen-bg); color: var(--text-inverse); border-radius: var(--radius-xl); padding: 24px; }}
-  .blue .sw {{ width: 108px; }} .blue .sw i {{ border: 0; }} .blue .sw span {{ color: var(--text-inverse-secondary); }}
-  .type {{ display: flex; align-items: baseline; gap: 24px; padding: 10px 0; border-bottom: 1px solid var(--text-inverse-muted); }}
+  .sw span {{ color: var(--text-secondary); }}
+  .roles .sw {{ width: 108px; }}
+  .type {{ display: flex; align-items: baseline; gap: 24px; padding: 10px 0; border-bottom: 1px solid var(--border-subtle); }}
   .type small {{ width: 210px; flex: none; font-size: var(--font-size-12); }}
 </style><body>{body}</body>'''
     with tempfile.TemporaryDirectory() as tmp:
@@ -115,26 +114,27 @@ def main():
     tokens = json.load(open(os.path.join(ROOT, 'tokens.json'), encoding='utf-8'))
     primitives = tokens['primitives']
     theme = refs(tokens['theme']['light'], '', {})
+    dark = refs(tokens['theme']['dark'], '', {})
     components = refs(tokens['component']['light'], '', {})
     written = refs(source['VooDoo · Components']['Default']['component'], '', {})
     typography = tokens['typography']
     os.makedirs(os.path.join(DOCS, 'design-system'), exist_ok=True)
 
-    palettes = ['primary', 'info', 'neutral', 'success', 'warning', 'danger']
+    palettes = ['lavender', 'plum', 'sky', 'meadow', 'blush', 'sunny', 'berry']
     body = ''.join(
         f'<h2>{name}</h2><div class="row">' + ''.join(swatch(f'{name}-{step}', step, t['$value']) for step, t in primitives[name].items()) + '</div>'
         for name in palettes)
     sheet('palette.png', 1000, body)
 
-    surfaces = [k for k in theme if k.startswith('surface.')]
-    texts = [k for k in theme if k.startswith('text.inverse')]
-    body = '<div class="blue"><h2>Surfaces on the app blue</h2>'
-    for start in range(0, len(surfaces), 6):
-        body += '<div class="row">' + ''.join(swatch(k.replace('.', '-'), k.split('.')[1], theme[k][1]) for k in surfaces[start:start + 6]) + '</div>'
-    body += '<h2>Light text</h2><div class="row">' + ''.join(swatch(k.replace('.', '-'), k.split('.')[1], theme[k][1]) for k in texts) + '</div>'
-    body += '<h2>Task categories</h2><div class="row">' + ''.join(
-        swatch(k.replace('.', '-'), k.split('.')[1], components[k][1]) for k in components if k.startswith('category.')) + '</div></div>'
-    sheet('surfaces.png', 760, body)
+    groups = ['bg', 'surface', 'border', 'text', 'action', 'chat', 'accent', 'status', 'category']
+    body = '<div class="roles">'
+    for group in groups:
+        keys = [k for k in theme if k.split('.')[0] == group]
+        body += f'<h2>{group}</h2>'
+        for start in range(0, len(keys), 6):
+            body += '<div class="row">' + ''.join(swatch(k.replace('.', '-'), '.'.join(k.split('.')[1:]), theme[k][1]) for k in keys[start:start + 6]) + '</div>'
+    body += '</div>'
+    sheet('roles.png', 760, body)
 
     samples = {'display': 'You take care', 'title': 'Coming up', 'section': 'Who’s in the family', 'card-title': 'March 2027',
                'wordmark': 'nahadayka', 'tagline': 'Mom’s AI assistant for everyday routines', 'body': 'Tap the mic and tell me what to remember.',
@@ -145,14 +145,14 @@ def main():
     def part(ref):
         return ref.strip('{}').split('.')[-1]
 
-    body = '<div class="blue">'
+    body = '<div>'
     for name, style in styles.items():
         v = style['$value']
         family, weight, size = part(v['fontFamily']), part(v['fontWeight']), part(v['fontSize'])
         spacing = 'letter-spacing: var(--letter-spacing-display);' if family == 'display' else ''
         case = 'text-transform: uppercase;' if v.get('textCase') else ''
         if name == 'tagline':
-            case += 'color: var(--header-tagline);'
+            case += 'color: var(--text-secondary);'
         body += (f'<div class="type"><small><b>{name}</b><br>{typography["font-family"][family]["$value"]} {weight} · {size} / {v["lineHeight"]}</small>'
                  f'<span style="font-family: var(--font-family-{family}); font-weight: var(--font-weight-{weight}); font-size: var(--font-size-{size}); {spacing}{case}">{samples[name]}</span></div>')
     sheet('typography.png', 880, body + '</div>')
@@ -165,13 +165,16 @@ def main():
           'One source of truth, in this order: **Figma variables** → [`figma-variables.json`](../design/figma-variables.json) → `npm run tokens` → '
           '[`tokens.json`](../tokens.json) and [`tokens.css`](../src/styles/tokens.css) → [the prototype](../screens/app.html).', '',
           '## Rules', '',
-          '- Solid blue background (`--screen-bg`); the flower photo appears only on the first screen.',
-          '- Dark glass surfaces and orange primary actions. Labels on orange are always light.',
+          '- White screens (`--bg-canvas`); grey surfaces (`--surface-muted`) for Kvitunya’s messages, chips and icon buttons. Reference: Instagram.',
+          '- Lavender 600 is the one accent: buttons, the mic, selected chips and your messages, always with a white label. Pressed is lavender 700.',
+          '- Muted text (`--text-muted`) goes on white only; on grey and tinted surfaces use `--text-secondary`.',
+          '- Category colours are marks (line, ring, dot) and always come with the category name in text.',
+          '- `legacy-*` tokens keep the old prototype readable until its screens are rebuilt on white. Don’t use them in new screens.',
           '- Headings use Unbounded, everything else Inter.',
           '- Design values are whole numbers. Screens are mobile only, 440 × 956.',
           '- The mascot has no outline.', '',
           '## Colour', '', '![Colour palettes](design-system/palette.png)', '',
-          '![Surfaces, light text and task categories](design-system/surfaces.png)', '',
+          '![Semantic roles, light theme](design-system/roles.png)', '',
           '## Typography', '', '![Text styles](design-system/typography.png)', '',
           '| Text style | Family | Weight | Size | Line height | Letter spacing | Used for |', '|---|---|---|---|---|---|---|']
     for name, style in styles.items():
@@ -182,10 +185,9 @@ def main():
     radius = ', '.join(f'`{k}` {t["$value"]}' for k, t in primitives['radius'].items())
     space = ', '.join(t['$value'] for t in primitives['space'].values())
     md += ['', '## Shape and spacing', '', f'- Radius: {radius}', f'- Space scale: {space}', '',
-           '## Semantic colours added for the concept', '', '| Token | CSS variable | Value |', '|---|---|---|']
+           '## Semantic colours', '', '| Token | CSS variable | Light | Dark |', '|---|---|---|---|']
     for key, (_, value) in theme.items():
-        if key.startswith('surface.') or key.startswith('text.inverse-') or key.startswith('border.on-'):
-            md.append(f'| `{key}` | `--{key.replace(".", "-")}` | `{value}` |')
+        md.append(f'| `{key}` | `--{key.replace(".", "-")}` | `{value}` | `{dark[key][1]}` |')
     md += ['', '## Component tokens', '', '| Token | CSS variable | Points to | Value |', '|---|---|---|---|']
     for key, (_, value) in components.items():
         alias = written[key][1]
