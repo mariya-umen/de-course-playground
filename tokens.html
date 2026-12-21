@@ -436,17 +436,17 @@
 
   const FAMILIES = [['sans', 'font-family-sans'], ['display', 'font-family-display']];
   const WEIGHTS = ['regular', 'medium', 'semibold', 'bold', 'extrabold', 'black'];
-  const SIZES = ['10', '11', '12', '13', '14', '16', '18', '22', '26', '28', '30', '36', '38', '48'];
+  const SIZES = ['13', '16', '26', '42'];
   const LINE_HEIGHTS = ['14', '16', '20', '24', '28', '36', '44', '56'];
   const SAMPLE = 'Нагадайка — Aa Бб Вв 0123';
 
   FAMILIES.forEach(([label, v]) => {
     const s = typeRow(document.getElementById('type-families'), label, SAMPLE, 'fontFamily', v);
-    s.style.fontSize = cssVar('font-size-28');
+    s.style.fontSize = cssVar('font-size-26');
   });
   WEIGHTS.forEach((w) => {
     const s = typeRow(document.getElementById('type-weights'), w, SAMPLE, 'fontWeight', 'font-weight-' + w);
-    s.style.fontSize = cssVar('font-size-22');
+    s.style.fontSize = cssVar('font-size-26');
   });
   SIZES.forEach((z) => {
     typeRow(document.getElementById('type-sizes'), z, SAMPLE, 'fontSize', 'font-size-' + z);
@@ -454,7 +454,7 @@
   LINE_HEIGHTS.forEach((z) => {
     const s = typeRow(document.getElementById('type-line-heights'), z, 'Нагадайка — рядок тексту, що переноситься на другий рядок, щоб показати висоту рядка', 'lineHeight', 'line-height-' + z);
     s.style.whiteSpace = 'normal';
-    s.style.fontSize = cssVar('font-size-14');
+    s.style.fontSize = cssVar('font-size-13');
     s.style.maxWidth = '320px';
     s.style.background = 'var(--bg-raised)';
   });
