@@ -1759,7 +1759,7 @@
           "$type": "typography",
           "$value": {
             "fontFamily": "{typography.font-family.display}",
-            "fontWeight": "{typography.font-weight.extrabold}",
+            "fontWeight": "{typography.font-weight.bold}",
             "fontSize": "{typography.font-size.16}",
             "lineHeight": "100%",
             "letterSpacing": "2%"
