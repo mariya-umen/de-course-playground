@@ -82,12 +82,9 @@
   --berry-950: #410016;
   --white: #FFFFFF;
   --black: #000000;
-  --radius-none: 0px;
-  --radius-sm: 6px;
-  --radius-md: 8px;
-  --radius-lg: 12px;
-  --radius-xl: 16px;
-  --radius-card: 10px;
+  --radius-5: 5px;
+  --radius-10: 10px;
+  --radius-20: 20px;
   --radius-full: 9999px;
   --space-10: 10px;
   --space-20: 20px;
@@ -233,7 +230,7 @@
   --button-height: 59px;
   --button-height-compact: 39px;
   --button-width: 320px;
-  --button-radius: 9999px;
+  --button-radius: 20px;
   --input-bg: #FFFFFF;
   --input-border-default: #DDD9E1;
   --input-border-focus: #9647CD;
@@ -248,8 +245,8 @@
   --screen-bg: #FFFFFF;
   --header-tagline: #FFFFFF99;
   --task-card-bg: #30004A26;
-  --task-card-radius: 10px;
-  --task-card-radius-open: 8px;
+  --task-card-radius: 20px;
+  --task-card-radius-open: 20px;
   --task-card-height: 79px;
   --task-card-accent-width: 4px;
   --task-card-divider: #FFFFFF59;
@@ -410,7 +407,7 @@
   --button-height: 59px;
   --button-height-compact: 39px;
   --button-width: 320px;
-  --button-radius: 9999px;
+  --button-radius: 20px;
   --input-bg: #FFFFFF;
   --input-border-default: #DDD9E1;
   --input-border-focus: #9647CD;
@@ -425,8 +422,8 @@
   --screen-bg: #FFFFFF;
   --header-tagline: #FFFFFF99;
   --task-card-bg: #30004A26;
-  --task-card-radius: 10px;
-  --task-card-radius-open: 8px;
+  --task-card-radius: 20px;
+  --task-card-radius-open: 20px;
   --task-card-height: 79px;
   --task-card-accent-width: 4px;
   --task-card-divider: #FFFFFF59;
@@ -587,7 +584,7 @@
   --button-height: 59px;
   --button-height-compact: 39px;
   --button-width: 320px;
-  --button-radius: 9999px;
+  --button-radius: 20px;
   --input-bg: #4B4550;
   --input-border-default: #615B66;
   --input-border-focus: #C68CF3;
@@ -602,8 +599,8 @@
   --screen-bg: #221C27;
   --header-tagline: #FFFFFF99;
   --task-card-bg: #30004A26;
-  --task-card-radius: 10px;
-  --task-card-radius-open: 8px;
+  --task-card-radius: 20px;
+  --task-card-radius-open: 20px;
   --task-card-height: 79px;
   --task-card-accent-width: 4px;
   --task-card-divider: #FFFFFF59;

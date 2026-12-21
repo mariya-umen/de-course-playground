@@ -28,7 +28,7 @@
     font: inherit;
     cursor: pointer;
     padding: var(--space-10) var(--space-20);
-    border-radius: var(--radius-md);
+    border-radius: var(--radius-10);
     border: 1px solid var(--border-default);
     background: var(--action-secondary-default);
     color: var(--text-primary);
@@ -69,7 +69,7 @@
   }
   .swatch {
     border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-md);
+    border-radius: var(--radius-10);
     overflow: hidden;
     background: var(--bg-raised);
   }
@@ -106,7 +106,7 @@
   .chip-pill .dot {
     width: 14px;
     height: 14px;
-    border-radius: var(--radius-sm);
+    border-radius: var(--radius-5);
     border: 1px solid var(--border-default);
     flex: none;
   }
@@ -117,7 +117,7 @@
   }
   .panel {
     border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-lg);
+    border-radius: var(--radius-20);
     padding: var(--space-20);
     background: var(--bg-raised);
   }
@@ -153,7 +153,7 @@
   .token-row .dot {
     width: 18px;
     height: 18px;
-    border-radius: var(--radius-sm);
+    border-radius: var(--radius-5);
     border: 1px solid var(--border-default);
   }
   .token-row .hex {
@@ -203,20 +203,20 @@
   .sample .dot {
     width: 14px;
     height: 14px;
-    border-radius: var(--radius-sm);
+    border-radius: var(--radius-5);
     border: 1px solid var(--border-default);
   }
   .pass {
     color: var(--status-success-text);
     background: var(--status-success-bg-subtle);
-    border-radius: var(--radius-sm);
+    border-radius: var(--radius-5);
     padding: 2px var(--space-10);
     font-weight: 600;
   }
   .fail {
     color: var(--status-danger-text);
     background: var(--status-danger-bg-subtle);
-    border-radius: var(--radius-sm);
+    border-radius: var(--radius-5);
     padding: 2px var(--space-10);
     font-weight: 600;
   }
@@ -313,7 +313,7 @@
   };
   const PRIMITIVE_SINGLES = ['white', 'black'];
   const PRIMITIVE_DIMENSIONS = [
-    'radius-none', 'radius-sm', 'radius-md', 'radius-card', 'radius-lg', 'radius-xl', 'radius-full',
+    'radius-5', 'radius-10', 'radius-20', 'radius-full',
     'space-10', 'space-20', 'space-30', 'space-40', 'space-70',
   ];
 
@@ -579,7 +579,7 @@
       sample.style.background = cssVar(pair.bg);
       sample.style.color = cssVar(pair.fg);
       sample.style.padding = '2px 8px';
-      sample.style.borderRadius = cssVar('radius-sm');
+      sample.style.borderRadius = cssVar('radius-5');
       sample.textContent = 'Aa';
       sampleTd.appendChild(sample);
       tr.appendChild(sampleTd);
