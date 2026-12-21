@@ -14,6 +14,7 @@ One source of truth, in this order: **Figma variables** → [`figma-variables.js
 - Headings use Unbounded, everything else Inter.
 - Font sizes follow the golden ratio from 16 px: 13 small text (half a step down), 16 text, 26 screen titles, 42 extra-large text. No other sizes.
 - Every distance on a screen is 10, 20, 30, 40 or 70 px: 10 between chips and inside messages, 20 for screen sides, blocks and cards, 30 above a new section, 40 at the bottom, 70 at the top under the status bar. A name and its caption are one block with no gap.
+- Corners are 5 for tiny shapes (checkbox, stop icon, message tail), 10 for small chips, 20 for buttons, cards, messages, large chips, sheets and the tab bar mic, full for avatars, icon buttons, mood faces and the stop button.
 - Line heights are whole pixels, one per font size: 13/18, 16/22, 26/30.
 - Design values are whole numbers. Screens are mobile only, 440 × 956.
 - The mascot has no outline.
@@ -48,7 +49,7 @@ One source of truth, in this order: **Figma variables** → [`figma-variables.js
 
 ## Shape and spacing
 
-- Radius: `none` 0px, `sm` 6px, `md` 8px, `lg` 12px, `xl` 16px, `card` 10px, `full` 9999px
+- Radius: `5` 5px, `10` 10px, `20` 20px, `full` 9999px
 - Space scale: 10px, 20px, 30px, 40px, 70px
 
 ## Semantic colours
@@ -176,7 +177,7 @@ One source of truth, in this order: **Figma variables** → [`figma-variables.js
 | `button.height` | `--button-height` | — | `59px` |
 | `button.height-compact` | `--button-height-compact` | — | `39px` |
 | `button.width` | `--button-width` | — | `320px` |
-| `button.radius` | `--button-radius` | `primitives.radius.full` | `9999px` |
+| `button.radius` | `--button-radius` | `primitives.radius.20` | `20px` |
 | `input.bg` | `--input-bg` | `semantic.bg.raised` | `#FFFFFF` |
 | `input.border.default` | `--input-border-default` | `semantic.border.default` | `#DDD9E1` |
 | `input.border.focus` | `--input-border-focus` | `semantic.border.focus` | `#9647CD` |
@@ -191,8 +192,8 @@ One source of truth, in this order: **Figma variables** → [`figma-variables.js
 | `screen.bg` | `--screen-bg` | `semantic.bg.canvas` | `#FFFFFF` |
 | `header.tagline` | `--header-tagline` | `semantic.legacy.text-inverse-muted` | `#FFFFFF99` |
 | `task-card.bg` | `--task-card-bg` | `semantic.legacy.shade` | `#30004A26` |
-| `task-card.radius` | `--task-card-radius` | `primitives.radius.card` | `10px` |
-| `task-card.radius-open` | `--task-card-radius-open` | `primitives.radius.md` | `8px` |
+| `task-card.radius` | `--task-card-radius` | `primitives.radius.20` | `20px` |
+| `task-card.radius-open` | `--task-card-radius-open` | `primitives.radius.20` | `20px` |
 | `task-card.height` | `--task-card-height` | — | `79px` |
 | `task-card.accent-width` | `--task-card-accent-width` | — | `4px` |
 | `task-card.divider` | `--task-card-divider` | `semantic.legacy.on-surface-divider` | `#FFFFFF59` |

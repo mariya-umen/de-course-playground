@@ -333,29 +333,17 @@
           "$value": "#000000"
         },
         "radius": {
-          "none": {
+          "5": {
             "$type": "dimension",
-            "$value": "0px"
+            "$value": "5px"
           },
-          "sm": {
-            "$type": "dimension",
-            "$value": "6px"
-          },
-          "md": {
-            "$type": "dimension",
-            "$value": "8px"
-          },
-          "lg": {
-            "$type": "dimension",
-            "$value": "12px"
-          },
-          "xl": {
-            "$type": "dimension",
-            "$value": "16px"
-          },
-          "card": {
+          "10": {
             "$type": "dimension",
             "$value": "10px"
+          },
+          "20": {
+            "$type": "dimension",
+            "$value": "20px"
           },
           "full": {
             "$type": "dimension",
@@ -1335,7 +1323,7 @@
           },
           "radius": {
             "$type": "dimension",
-            "$value": "{primitives.radius.full}"
+            "$value": "{primitives.radius.20}"
           }
         },
         "input": {
@@ -1407,11 +1395,11 @@
           },
           "radius": {
             "$type": "dimension",
-            "$value": "{primitives.radius.card}"
+            "$value": "{primitives.radius.20}"
           },
           "radius-open": {
             "$type": "dimension",
-            "$value": "{primitives.radius.md}"
+            "$value": "{primitives.radius.20}"
           },
           "height": {
             "$type": "dimension",

@@ -10,6 +10,8 @@ Visual concept (since 2026-12-18, design concept artifact "Nahadayka design conc
 
 Spacing (since 2026-12-21): every gap, padding and margin on a screen is `--space-10`, `-20`, `-30`, `-40` or `-70` (sides 20, bottom 40, top 70); a name and its caption are one block with no gap. The old prototype keeps its own coordinates until its screens are rebuilt.
 
+Corners (since 2026-12-21): `--radius-5` tiny shapes (checkbox, stop icon, message tail), `--radius-10` small chips, `--radius-20` buttons, cards, messages, large chips, sheets and the tab bar mic, `--radius-full` avatars, icon buttons, mood faces and the stop button. The old prototype keeps its own corners.
+
 Design values (sizes, stroke widths, spacing, coordinates, radii) are whole numbers only — no decimals or fractions. Round, don't use `0.5`-style values or em fractions.
 
 Language: since 2026-12-17 English is the main language of the project, for all UI copy, wireframes, docs and communication with Maria. The tone rules below still apply in English (second person "you", neutral CTAs such as "Get started"). The approved screen flow is docs/screen-map.md.

@@ -82,7 +82,7 @@ def sheet(name, width, body):
   h2 {{ font: var(--font-weight-bold) var(--font-size-13)/1 var(--font-family-sans); text-transform: uppercase; letter-spacing: 1px; margin: 0 0 12px; }}
   .row {{ display: flex; gap: 8px; margin-bottom: 20px; }}
   .sw {{ width: 78px; }}
-  .sw i {{ display: block; height: 56px; border-radius: var(--radius-md); border: 1px solid var(--border-default); }}
+  .sw i {{ display: block; height: 56px; border-radius: var(--radius-10); border: 1px solid var(--border-default); }}
   .sw b {{ display: block; margin-top: 4px; font-weight: var(--font-weight-semibold); }}
   .sw span {{ color: var(--text-secondary); }}
   .roles .sw {{ width: 108px; }}
@@ -179,6 +179,7 @@ def main():
           '- Headings use Unbounded, everything else Inter.',
           '- Font sizes follow the golden ratio from 16 px: 13 small text (half a step down), 16 text, 26 screen titles, 42 extra-large text. No other sizes.',
           '- Every distance on a screen is 10, 20, 30, 40 or 70 px: 10 between chips and inside messages, 20 for screen sides, blocks and cards, 30 above a new section, 40 at the bottom, 70 at the top under the status bar. A name and its caption are one block with no gap.',
+          '- Corners are 5 for tiny shapes (checkbox, stop icon, message tail), 10 for small chips, 20 for buttons, cards, messages, large chips, sheets and the tab bar mic, full for avatars, icon buttons, mood faces and the stop button.',
           '- Line heights are whole pixels, one per font size: 13/18, 16/22, 26/30.',
           '- Design values are whole numbers. Screens are mobile only, 440 × 956.',
           '- The mascot has no outline.', '',
