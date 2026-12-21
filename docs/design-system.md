@@ -31,7 +31,7 @@ One source of truth, in this order: **Figma variables** → [`figma-variables.js
 | `display` | Unbounded | medium | 26 | 100% | 2% | Welcome headline |
 | `title` | Unbounded | medium | 26 | 100% | 2% | Screen titles |
 | `section` | Unbounded | regular | 16 | 100% | 2% | Section heading |
-| `card-title` | Unbounded | extrabold | 16 | 100% | 2% | Card titles, month, sheet title |
+| `card-title` | Unbounded | bold | 16 | 100% | 2% | Card titles, month, sheet title |
 | `wordmark` | Unbounded | bold | 16 | 90% | 2% | Header wordmark |
 | `tagline` | Inter | medium | 13 | 100% | 0 | Header tagline (60% opacity) |
 | `body` | Inter | medium | 16 | 120% | 0 | Lead and body text |
