@@ -13,6 +13,8 @@ One source of truth, in this order: **Figma variables** → [`figma-variables.js
 - `legacy-*` tokens keep the old prototype readable until its screens are rebuilt on white. Don’t use them in new screens.
 - Headings use Unbounded, everything else Inter.
 - Font sizes follow the golden ratio from 16 px: 13 small text (half a step down), 16 text, 26 screen titles, 42 extra-large text. No other sizes.
+- Every distance on a screen is 10, 20, 30, 40 or 70 px: 10 between chips and inside messages, 20 for screen sides, blocks and cards, 30 above a new section, 40 at the bottom, 70 at the top under the status bar. A name and its caption are one block with no gap.
+- Line heights are whole pixels, one per font size: 13/18, 16/22, 26/30.
 - Design values are whole numbers. Screens are mobile only, 440 × 956.
 - The mascot has no outline.
 
@@ -28,26 +30,26 @@ One source of truth, in this order: **Figma variables** → [`figma-variables.js
 
 | Text style | Family | Weight | Size | Line height | Letter spacing | Used for |
 |---|---|---|---|---|---|---|
-| `display` | Unbounded | medium | 26 | 100% | 2% | Welcome headline |
-| `title` | Unbounded | medium | 26 | 100% | 2% | Screen titles |
-| `section` | Unbounded | regular | 16 | 100% | 2% | Section heading |
-| `card-title` | Unbounded | bold | 16 | 100% | 2% | Card titles, month, sheet title |
-| `wordmark` | Unbounded | bold | 16 | 90% | 2% | Header wordmark |
-| `tagline` | Inter | medium | 13 | 100% | 0 | Header tagline (60% opacity) |
-| `body` | Inter | medium | 16 | 120% | 0 | Lead and body text |
-| `body-loose` | Inter | medium | 16 | 140% | 0 | Multi-line intro |
-| `button` | Inter | semibold | 16 | 120% | 0 | Buttons and rows |
-| `item-title` | Inter | extrabold | 16 | 120% | 0 | Task and notification titles |
-| `value` | Inter | bold | 16 | 120% | 0 | Times and card values |
-| `label` | Inter | semibold | 13 | 120% | 0 | Tab bar and hints |
-| `meta` | Inter | medium | 13 | 120% | 0 | Subtitles and chips |
-| `label-strong` | Inter | bold | 13 | 120% | 0 | Badges and selected chips |
-| `weekday` | Inter | extrabold | 13 | 120% | 0 | Calendar weekday letters |
+| `display` | Unbounded | medium | 26 | 30 | 0 | Welcome headline |
+| `title` | Unbounded | medium | 26 | 30 | 0 | Screen titles |
+| `section` | Unbounded | regular | 16 | 22 | 0 | Section heading |
+| `card-title` | Unbounded | bold | 16 | 22 | 0 | Card titles, month, sheet title |
+| `wordmark` | Unbounded | bold | 16 | 22 | 1px | Header wordmark |
+| `tagline` | Inter | medium | 13 | 18 | 0 | Header tagline (60% opacity) |
+| `body` | Inter | medium | 16 | 22 | 0 | Lead and body text |
+| `body-loose` | Inter | medium | 16 | 22 | 0 | Multi-line intro |
+| `button` | Inter | semibold | 16 | 22 | 0 | Buttons and rows |
+| `item-title` | Inter | extrabold | 16 | 22 | 0 | Task and notification titles |
+| `value` | Inter | bold | 16 | 22 | 0 | Times and card values |
+| `label` | Inter | semibold | 13 | 18 | 0 | Tab bar and hints |
+| `meta` | Inter | medium | 13 | 18 | 0 | Subtitles and chips |
+| `label-strong` | Inter | bold | 13 | 18 | 0 | Badges and selected chips |
+| `weekday` | Inter | extrabold | 13 | 18 | 0 | Calendar weekday letters |
 
 ## Shape and spacing
 
 - Radius: `none` 0px, `sm` 6px, `md` 8px, `lg` 12px, `xl` 16px, `card` 10px, `full` 9999px
-- Space scale: 2px, 4px, 6px, 8px, 12px, 16px, 20px, 24px, 32px, 40px, 48px, 64px
+- Space scale: 10px, 20px, 30px, 40px, 70px
 
 ## Semantic colours
 
