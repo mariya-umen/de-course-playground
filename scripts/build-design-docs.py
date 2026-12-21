@@ -11,6 +11,7 @@ Output:
 Run `npm run tokens` first if design/figma-variables.json changed. Needs Google Chrome and Pillow.
 """
 import json, os, subprocess, tempfile
+from concurrent.futures import ThreadPoolExecutor
 from PIL import Image, ImageChops
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
@@ -56,13 +57,18 @@ def screens():
     app = open(APP, encoding='utf-8').read()
     app = app.replace('<head>', '<head>\n<base href="file://%s/">' % os.path.dirname(APP), 1)
     app = app.replace('const SILENCE_MS = 2500;', 'const SILENCE_MS = 999999;')
-    for name, _, route, action in SCREENS:
+
+    def shoot(screen):
+        name, _, route, action = screen
         page = app.replace('</body>', '<script>location.hash = "%s"; route(); setTimeout(() => { %s }, 600);</script></body>' % (route, action))
         with tempfile.TemporaryDirectory() as tmp:
             html, png = os.path.join(tmp, 'page.html'), os.path.join(tmp, 'shot.png')
             open(html, 'w', encoding='utf-8').write(page)
             chrome('file://' + html, png, 600, 956)
             Image.open(png).convert('RGB').crop((80, 0, 520, 956)).save(os.path.join(out, name + '.jpg'), quality=84, optimize=True)
+
+    with ThreadPoolExecutor(4) as pool:  # each screenshot is a separate Chrome with its own profile
+        list(pool.map(shoot, SCREENS))
     return len(SCREENS)
 
 
@@ -72,7 +78,7 @@ def sheet(name, width, body):
     page = f'''<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="{css}">
 <style>
   * {{ box-sizing: border-box; margin: 0; }}
-  body {{ width: {width}px; overflow: hidden; padding: 32px; font: var(--font-weight-medium) var(--font-size-12)/1.4 var(--font-family-sans); color: var(--text-primary); background: var(--bg-canvas); }}
+  body {{ width: {width}px; overflow: hidden; padding: 32px; font: var(--font-weight-medium) var(--font-size-13)/1.4 var(--font-family-sans); color: var(--text-primary); background: var(--bg-canvas); }}
   h2 {{ font: var(--font-weight-bold) var(--font-size-13)/1 var(--font-family-sans); text-transform: uppercase; letter-spacing: 1px; margin: 0 0 12px; }}
   .row {{ display: flex; gap: 8px; margin-bottom: 20px; }}
   .sw {{ width: 78px; }}
@@ -81,7 +87,7 @@ def sheet(name, width, body):
   .sw span {{ color: var(--text-secondary); }}
   .roles .sw {{ width: 108px; }}
   .type {{ display: flex; align-items: baseline; gap: 24px; padding: 10px 0; border-bottom: 1px solid var(--border-subtle); }}
-  .type small {{ width: 210px; flex: none; font-size: var(--font-size-12); }}
+  .type small {{ width: 210px; flex: none; font-size: var(--font-size-13); }}
 </style><body>{body}</body>'''
     with tempfile.TemporaryDirectory() as tmp:
         html = os.path.join(tmp, 'sheet.html')
@@ -171,6 +177,7 @@ def main():
           '- Category colours are marks (line, ring, dot) and always come with the category name in text.',
           '- `legacy-*` tokens keep the old prototype readable until its screens are rebuilt on white. Don’t use them in new screens.',
           '- Headings use Unbounded, everything else Inter.',
+          '- Font sizes follow the golden ratio from 16 px: 13 small text (half a step down), 16 text, 26 screen titles, 42 extra-large text. No other sizes.',
           '- Design values are whole numbers. Screens are mobile only, 440 × 956.',
           '- The mascot has no outline.', '',
           '## Colour', '', '![Colour palettes](design-system/palette.png)', '',

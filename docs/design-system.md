@@ -12,6 +12,7 @@ One source of truth, in this order: **Figma variables** → [`figma-variables.js
 - Category colours are marks (line, ring, dot) and always come with the category name in text.
 - `legacy-*` tokens keep the old prototype readable until its screens are rebuilt on white. Don’t use them in new screens.
 - Headings use Unbounded, everything else Inter.
+- Font sizes follow the golden ratio from 16 px: 13 small text (half a step down), 16 text, 26 screen titles, 42 extra-large text. No other sizes.
 - Design values are whole numbers. Screens are mobile only, 440 × 956.
 - The mascot has no outline.
 
@@ -27,21 +28,21 @@ One source of truth, in this order: **Figma variables** → [`figma-variables.js
 
 | Text style | Family | Weight | Size | Line height | Letter spacing | Used for |
 |---|---|---|---|---|---|---|
-| `display` | Unbounded | medium | 38 | 100% | 2% | Welcome headline |
+| `display` | Unbounded | medium | 26 | 100% | 2% | Welcome headline |
 | `title` | Unbounded | regular | 26 | 100% | 2% | Screen titles |
 | `section` | Unbounded | regular | 16 | 100% | 2% | Section heading |
 | `card-title` | Unbounded | extrabold | 16 | 100% | 2% | Card titles, month, sheet title |
-| `wordmark` | Unbounded | bold | 18 | 90% | 2% | Header wordmark |
-| `tagline` | Inter | medium | 12 | 100% | 0 | Header tagline (60% opacity) |
+| `wordmark` | Unbounded | bold | 16 | 90% | 2% | Header wordmark |
+| `tagline` | Inter | medium | 13 | 100% | 0 | Header tagline (60% opacity) |
 | `body` | Inter | medium | 16 | 120% | 0 | Lead and body text |
 | `body-loose` | Inter | medium | 16 | 140% | 0 | Multi-line intro |
 | `button` | Inter | semibold | 16 | 120% | 0 | Buttons and rows |
 | `item-title` | Inter | extrabold | 16 | 120% | 0 | Task and notification titles |
 | `value` | Inter | bold | 16 | 120% | 0 | Times and card values |
-| `label` | Inter | semibold | 12 | 120% | 0 | Tab bar and hints |
-| `meta` | Inter | medium | 12 | 120% | 0 | Subtitles and chips |
-| `label-strong` | Inter | bold | 12 | 120% | 0 | Badges and selected chips |
-| `weekday` | Inter | extrabold | 12 | 120% | 0 | Calendar weekday letters |
+| `label` | Inter | semibold | 13 | 120% | 0 | Tab bar and hints |
+| `meta` | Inter | medium | 13 | 120% | 0 | Subtitles and chips |
+| `label-strong` | Inter | bold | 13 | 120% | 0 | Badges and selected chips |
+| `weekday` | Inter | extrabold | 13 | 120% | 0 | Calendar weekday letters |
 
 ## Shape and spacing
 

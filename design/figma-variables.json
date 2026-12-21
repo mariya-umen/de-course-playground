@@ -1659,61 +1659,21 @@
           }
         },
         "font-size": {
-          "10": {
-            "$type": "dimension",
-            "$value": "10px"
-          },
-          "11": {
-            "$type": "dimension",
-            "$value": "11px"
-          },
-          "12": {
-            "$type": "dimension",
-            "$value": "12px"
-          },
           "13": {
             "$type": "dimension",
             "$value": "13px"
-          },
-          "14": {
-            "$type": "dimension",
-            "$value": "14px"
           },
           "16": {
             "$type": "dimension",
             "$value": "16px"
           },
-          "18": {
-            "$type": "dimension",
-            "$value": "18px"
-          },
-          "22": {
-            "$type": "dimension",
-            "$value": "22px"
-          },
           "26": {
             "$type": "dimension",
             "$value": "26px"
           },
-          "28": {
+          "42": {
             "$type": "dimension",
-            "$value": "28px"
-          },
-          "30": {
-            "$type": "dimension",
-            "$value": "30px"
-          },
-          "36": {
-            "$type": "dimension",
-            "$value": "36px"
-          },
-          "38": {
-            "$type": "dimension",
-            "$value": "38px"
-          },
-          "48": {
-            "$type": "dimension",
-            "$value": "48px"
+            "$value": "42px"
           }
         },
         "line-height": {
@@ -1767,7 +1727,7 @@
           "$value": {
             "fontFamily": "{typography.font-family.display}",
             "fontWeight": "{typography.font-weight.medium}",
-            "fontSize": "{typography.font-size.38}",
+            "fontSize": "{typography.font-size.26}",
             "lineHeight": "100%",
             "letterSpacing": "2%"
           },
@@ -1811,7 +1771,7 @@
           "$value": {
             "fontFamily": "{typography.font-family.display}",
             "fontWeight": "{typography.font-weight.bold}",
-            "fontSize": "{typography.font-size.18}",
+            "fontSize": "{typography.font-size.16}",
             "lineHeight": "90%",
             "letterSpacing": "2%",
             "textCase": "uppercase"
@@ -1823,7 +1783,7 @@
           "$value": {
             "fontFamily": "{typography.font-family.sans}",
             "fontWeight": "{typography.font-weight.medium}",
-            "fontSize": "{typography.font-size.12}",
+            "fontSize": "{typography.font-size.13}",
             "lineHeight": "100%"
           },
           "$description": "Header tagline (60% opacity)"
@@ -1883,7 +1843,7 @@
           "$value": {
             "fontFamily": "{typography.font-family.sans}",
             "fontWeight": "{typography.font-weight.semibold}",
-            "fontSize": "{typography.font-size.12}",
+            "fontSize": "{typography.font-size.13}",
             "lineHeight": "120%"
           },
           "$description": "Tab bar and hints"
@@ -1893,7 +1853,7 @@
           "$value": {
             "fontFamily": "{typography.font-family.sans}",
             "fontWeight": "{typography.font-weight.medium}",
-            "fontSize": "{typography.font-size.12}",
+            "fontSize": "{typography.font-size.13}",
             "lineHeight": "120%"
           },
           "$description": "Subtitles and chips"
@@ -1903,7 +1863,7 @@
           "$value": {
             "fontFamily": "{typography.font-family.sans}",
             "fontWeight": "{typography.font-weight.bold}",
-            "fontSize": "{typography.font-size.12}",
+            "fontSize": "{typography.font-size.13}",
             "lineHeight": "120%"
           },
           "$description": "Badges and selected chips"
@@ -1913,7 +1873,7 @@
           "$value": {
             "fontFamily": "{typography.font-family.sans}",
             "fontWeight": "{typography.font-weight.extrabold}",
-            "fontSize": "{typography.font-size.12}",
+            "fontSize": "{typography.font-size.13}",
             "lineHeight": "120%"
           },
           "$description": "Calendar weekday letters"
