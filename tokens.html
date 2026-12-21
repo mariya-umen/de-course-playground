@@ -17,7 +17,7 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: var(--space-24);
+    padding: var(--space-20);
     border-bottom: 1px solid var(--border-subtle);
   }
   header h1 {
@@ -27,7 +27,7 @@
   button#theme-toggle {
     font: inherit;
     cursor: pointer;
-    padding: var(--space-8) var(--space-16);
+    padding: var(--space-10) var(--space-20);
     border-radius: var(--radius-md);
     border: 1px solid var(--border-default);
     background: var(--action-secondary-default);
@@ -37,18 +37,18 @@
     background: var(--action-secondary-hover);
   }
   main {
-    padding: var(--space-24);
+    padding: var(--space-20);
     max-width: 1200px;
     margin: 0 auto;
   }
   section {
-    margin-bottom: var(--space-48);
+    margin-bottom: var(--space-40);
   }
   section > h2 {
     font-size: 18px;
     border-bottom: 1px solid var(--border-subtle);
-    padding-bottom: var(--space-8);
-    margin-bottom: var(--space-16);
+    padding-bottom: var(--space-10);
+    margin-bottom: var(--space-20);
   }
   section > p.hint {
     color: var(--text-muted);
@@ -60,12 +60,12 @@
     text-transform: uppercase;
     letter-spacing: 0.04em;
     color: var(--text-muted);
-    margin: var(--space-16) 0 var(--space-8);
+    margin: var(--space-20) 0 var(--space-10);
   }
   .swatch-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
-    gap: var(--space-12);
+    gap: var(--space-10);
   }
   .swatch {
     border: 1px solid var(--border-subtle);
@@ -77,7 +77,7 @@
     height: 56px;
   }
   .swatch .meta {
-    padding: var(--space-6) var(--space-8);
+    padding: var(--space-10) var(--space-10);
     font-size: 12px;
     line-height: 1.4;
   }
@@ -91,15 +91,15 @@
   .chip-row {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--space-8);
+    gap: var(--space-10);
   }
   .chip-pill {
     display: flex;
     align-items: center;
-    gap: var(--space-8);
+    gap: var(--space-10);
     border: 1px solid var(--border-subtle);
     border-radius: var(--radius-full);
-    padding: var(--space-6) var(--space-12);
+    padding: var(--space-10) var(--space-10);
     font-size: 12px;
     background: var(--bg-raised);
   }
@@ -113,27 +113,27 @@
   .panels {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: var(--space-16);
+    gap: var(--space-20);
   }
   .panel {
     border: 1px solid var(--border-subtle);
     border-radius: var(--radius-lg);
-    padding: var(--space-16);
+    padding: var(--space-20);
     background: var(--bg-raised);
   }
   .panel[data-active="true"] {
     border-color: var(--border-focus);
   }
   .panel h3 {
-    margin: 0 0 var(--space-12);
+    margin: 0 0 var(--space-10);
     font-size: 14px;
     display: flex;
     align-items: center;
-    gap: var(--space-8);
+    gap: var(--space-10);
   }
   .panel .badge {
     font-size: 11px;
-    padding: 2px var(--space-8);
+    padding: 2px var(--space-10);
     border-radius: var(--radius-full);
     background: var(--action-primary-default);
     color: var(--text-on-accent);
@@ -142,8 +142,8 @@
     display: grid;
     grid-template-columns: 24px 1fr auto;
     align-items: center;
-    gap: var(--space-8);
-    padding: var(--space-6) 0;
+    gap: var(--space-10);
+    padding: var(--space-10) 0;
     font-size: 12px;
     border-bottom: 1px solid var(--border-subtle);
   }
@@ -164,8 +164,8 @@
     display: grid;
     grid-template-columns: 160px 1fr;
     align-items: baseline;
-    gap: var(--space-16);
-    padding: var(--space-12) 0;
+    gap: var(--space-20);
+    padding: var(--space-10) 0;
     border-bottom: 1px solid var(--border-subtle);
   }
   .type-row:last-child { border-bottom: none; }
@@ -180,12 +180,12 @@
   table caption {
     text-align: left;
     color: var(--text-muted);
-    margin-bottom: var(--space-8);
+    margin-bottom: var(--space-10);
     font-size: 12px;
   }
   th, td {
     text-align: left;
-    padding: var(--space-8) var(--space-12);
+    padding: var(--space-10) var(--space-10);
     border-bottom: 1px solid var(--border-subtle);
   }
   th {
@@ -198,7 +198,7 @@
   .sample {
     display: inline-flex;
     align-items: center;
-    gap: var(--space-8);
+    gap: var(--space-10);
   }
   .sample .dot {
     width: 14px;
@@ -210,14 +210,14 @@
     color: var(--status-success-text);
     background: var(--status-success-bg-subtle);
     border-radius: var(--radius-sm);
-    padding: 2px var(--space-8);
+    padding: 2px var(--space-10);
     font-weight: 600;
   }
   .fail {
     color: var(--status-danger-text);
     background: var(--status-danger-bg-subtle);
     border-radius: var(--radius-sm);
-    padding: 2px var(--space-8);
+    padding: 2px var(--space-10);
     font-weight: 600;
   }
   @media (max-width: 720px) {
@@ -314,8 +314,7 @@
   const PRIMITIVE_SINGLES = ['white', 'black'];
   const PRIMITIVE_DIMENSIONS = [
     'radius-none', 'radius-sm', 'radius-md', 'radius-card', 'radius-lg', 'radius-xl', 'radius-full',
-    'space-2', 'space-4', 'space-6', 'space-8', 'space-12', 'space-16',
-    'space-20', 'space-24', 'space-32', 'space-40', 'space-48', 'space-64',
+    'space-10', 'space-20', 'space-30', 'space-40', 'space-70',
   ];
 
   const SEMANTIC_GROUPS = {
@@ -437,7 +436,7 @@
   const FAMILIES = [['sans', 'font-family-sans'], ['display', 'font-family-display']];
   const WEIGHTS = ['regular', 'medium', 'semibold', 'bold', 'extrabold', 'black'];
   const SIZES = ['13', '16', '26', '42'];
-  const LINE_HEIGHTS = ['14', '16', '20', '24', '28', '36', '44', '56'];
+  const LINE_HEIGHTS = ['18', '22', '30'];
   const SAMPLE = 'Нагадайка — Aa Бб Вв 0123';
 
   FAMILIES.forEach(([label, v]) => {
@@ -470,7 +469,7 @@
       const row = el('div', 'type-row');
       const meta = el('div', 'meta');
       meta.appendChild(el('b', '', name));
-      meta.appendChild(document.createTextNode(`${family} ${weight} · ${size} / ${v.lineHeight}`));
+      meta.appendChild(document.createTextNode(`${family} ${weight} · ${size} / ${last(v.lineHeight)}`));
       const sample = el('div', 'type-sample', SAMPLE);
       sample.style.fontFamily = cssVar('font-family-' + family);
       sample.style.fontWeight = cssVar('font-weight-' + weight);

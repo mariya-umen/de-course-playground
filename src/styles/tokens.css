@@ -89,18 +89,11 @@
   --radius-xl: 16px;
   --radius-card: 10px;
   --radius-full: 9999px;
-  --space-2: 2px;
-  --space-4: 4px;
-  --space-6: 6px;
-  --space-8: 8px;
-  --space-12: 12px;
-  --space-16: 16px;
+  --space-10: 10px;
   --space-20: 20px;
-  --space-24: 24px;
-  --space-32: 32px;
+  --space-30: 30px;
   --space-40: 40px;
-  --space-48: 48px;
-  --space-64: 64px;
+  --space-70: 70px;
 
   /* typography */
   --font-family-sans: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
@@ -115,15 +108,11 @@
   --font-size-16: 16px;
   --font-size-26: 26px;
   --font-size-42: 42px;
-  --line-height-14: 14px;
-  --line-height-16: 16px;
-  --line-height-20: 20px;
-  --line-height-24: 24px;
-  --line-height-28: 28px;
-  --line-height-36: 36px;
-  --line-height-44: 44px;
-  --line-height-56: 56px;
-  --letter-spacing-display: 1px;
+  --line-height-18: 18px;
+  --line-height-22: 22px;
+  --line-height-30: 30px;
+  --letter-spacing-display: 0px;
+  --letter-spacing-wordmark: 1px;
 
   /* semantic (light, default) */
   --bg-canvas: #FFFFFF;
