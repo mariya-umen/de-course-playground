@@ -153,6 +153,7 @@ One source of truth, in this order: **Figma variables** → [`figma-variables.js
 | `button.primary.bg.active` | `--button-primary-bg-active` | `semantic.action.primary.active` | `#7A22B0` |
 | `button.primary.bg.disabled` | `--button-primary-bg-disabled` | `semantic.action.primary.disabled` | `#EFEBF3` |
 | `button.primary.text` | `--button-primary-text` | `semantic.text.on-accent` | `#FFFFFF` |
+| `button.primary.text.disabled` | `--button-primary-text-disabled` | `semantic.action.primary.disabled-text` | `#928D97` |
 | `button.secondary.bg.default` | `--button-secondary-bg-default` | `semantic.action.secondary.default` | `#EFEBF3` |
 | `button.secondary.bg.hover` | `--button-secondary-bg-hover` | `semantic.action.secondary.hover` | `#DDD9E1` |
 | `button.secondary.bg.active` | `--button-secondary-bg-active` | `semantic.action.secondary.active` | `#DDD9E1` |

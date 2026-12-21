@@ -1262,7 +1262,11 @@
             },
             "text": {
               "$type": "color",
-              "$value": "{semantic.text.on-accent}"
+              "$value": "{semantic.text.on-accent}",
+              "disabled": {
+                "$type": "color",
+                "$value": "{semantic.action.primary.disabled-text}"
+              }
             }
           },
           "secondary": {

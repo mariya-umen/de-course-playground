@@ -234,6 +234,7 @@
   --button-primary-bg-active: #7A22B0;
   --button-primary-bg-disabled: #EFEBF3;
   --button-primary-text: #FFFFFF;
+  --button-primary-text-disabled: #928D97;
   --button-secondary-bg-default: #EFEBF3;
   --button-secondary-bg-hover: #DDD9E1;
   --button-secondary-bg-active: #DDD9E1;
@@ -410,6 +411,7 @@
   --button-primary-bg-active: #7A22B0;
   --button-primary-bg-disabled: #EFEBF3;
   --button-primary-text: #FFFFFF;
+  --button-primary-text-disabled: #928D97;
   --button-secondary-bg-default: #EFEBF3;
   --button-secondary-bg-hover: #DDD9E1;
   --button-secondary-bg-active: #DDD9E1;
@@ -586,6 +588,7 @@
   --button-primary-bg-active: #7A22B0;
   --button-primary-bg-disabled: #4B4550;
   --button-primary-text: #FFFFFF;
+  --button-primary-text-disabled: #77727C;
   --button-secondary-bg-default: #4B4550;
   --button-secondary-bg-hover: #615B66;
   --button-secondary-bg-active: #615B66;
