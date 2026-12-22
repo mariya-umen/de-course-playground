@@ -12,6 +12,8 @@ Spacing (since 2026-12-21): every gap, padding and margin on a screen is `--spac
 
 Corners (since 2026-12-21): `--radius-5` tiny shapes (checkbox, stop icon, message tail), `--radius-10` small chips, `--radius-20` buttons, cards, messages, large chips, sheets and the tab bar mic, `--radius-full` avatars, icon buttons, mood faces and the stop button. The old prototype keeps its own corners.
 
+Mascot (since 2026-12-22): Kvitunya, the purple felt flower. Her poses and where each one goes are in `assets/mascot/kvitunya/README.md`. Pick the pose by the moment: listening when the app listens, happy for success, sleeping in the evening, calm everywhere else.
+
 Design values (sizes, stroke widths, spacing, coordinates, radii) are whole numbers only — no decimals or fractions. Round, don't use `0.5`-style values or em fractions.
 
 Language: since 2026-12-17 English is the main language of the project, for all UI copy, wireframes, docs and communication with Maria. The tone rules below still apply in English (second person "you", neutral CTAs such as "Get started"). The approved screen flow is docs/screen-map.md.
