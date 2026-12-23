@@ -9,13 +9,12 @@ The old prototype still uses the orange flower in `assets/mascot/`.
 | `kvitunya-calm.png` | Sits and looks at you | The default pose |
 | `kvitunya-front.png` | Stands and faces you, smiling | The source for the avatar |
 | `kvitunya-avatar.jpg` | Front-facing face, cropped for circles | Avatars next to messages and in headers, "How was your day" |
-| `kvitunya-waving.png` | Stands and waves hello | Greetings: sign-up, "Hi! What's your name?" |
+| `kvitunya-waving.png` | Stands and waves hello | Greetings: sign-up, "Hi! What's your name?", good morning |
 | `kvitunya-listening.png` | Sits and listens, mouth a little open | The listening screen |
 | `kvitunya-listening-circle.jpg` | Listening on the meadow, cropped for a circle | The circle on the listening screen |
 | `kvitunya-thinking.png` | Petal at her cheek, thinking | While the AI makes the card or sorts events from Google |
 | `kvitunya-surprised.png` | Both petals at her cheeks, a small "o" | Oops moments: "I didn't catch that", no internet, an overlap |
 | `kvitunya-happy.png` | Both petals up, a big smile | Success: "All set", a task done |
-| `kvitunya-stretching.png` | Both petals up, eyes closed | Good morning: the 08:00 plan for the day |
 | `kvitunya-sleeping.png` | Sleeps curled up | Evening: "Good night", quiet hours |
 
 ## Mood scale
