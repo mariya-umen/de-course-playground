@@ -18,6 +18,10 @@ The old prototype still uses the orange flower in `assets/mascot/`.
 | `kvitunya-stretching.png` | Both petals up, eyes closed | Good morning: the 08:00 plan for the day |
 | `kvitunya-sleeping.png` | Sleeps curled up | Evening: "Good night", quiet hours |
 
+## App icon
+
+`nahadayka-app-icon-1024.png` is Kvitunya's face on lavender, 1024 × 1024 px. It is a full square with no rounded corners and no transparency, as iOS needs: the iPhone rounds the corners itself.
+
 Every `.png` pose has no background, so it goes on any surface: white, lavender cards, the dark theme.
 Only the meadow pose and the listening circle bring their own sky, so they fill the whole area or a circle.
 Sizes: the cut-outs are 733–1536 px on the long side (waving and happy are the smallest, about 840 px tall). The meadow pose is 1254 × 1254 px, the two crops are 600 × 600 px.
