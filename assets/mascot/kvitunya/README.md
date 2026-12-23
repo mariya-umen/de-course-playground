@@ -7,7 +7,8 @@ The old prototype still uses the orange flower in `assets/mascot/`.
 |---|---|---|
 | `kvitunya-meadow.jpg` | Sits on a meadow, with sky behind her | Welcome, covers, the design system page |
 | `kvitunya-calm.png` | Sits and looks at you | The default pose |
-| `kvitunya-avatar.jpg` | Calm face, cropped for circles | Avatars next to messages and in headers, "How was your day" |
+| `kvitunya-front.png` | Stands and faces you, smiling | The source for the avatar |
+| `kvitunya-avatar.jpg` | Front-facing face, cropped for circles | Avatars next to messages and in headers, "How was your day" |
 | `kvitunya-waving.jpg` | Stands and waves hello | Greetings: sign-up, "Hi! What's your name?" |
 | `kvitunya-listening.png` | Sits and listens, mouth a little open | The listening screen |
 | `kvitunya-listening-circle.jpg` | Listening on the meadow, cropped for a circle | The circle on the listening screen |
