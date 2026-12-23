@@ -18,6 +18,18 @@ The old prototype still uses the orange flower in `assets/mascot/`.
 | `kvitunya-stretching.png` | Both petals up, eyes closed | Good morning: the 08:00 plan for the day |
 | `kvitunya-sleeping.png` | Sleeps curled up | Evening: "Good night", quiet hours |
 
+## Mood scale
+
+Five faces for "How was your day" (screen 22), from hard to great. Only the face changes. All are cut-outs, about 1260 px.
+
+| File | Step |
+|---|---|
+| `kvitunya-mood-1-hard.png` | Hard: sad, eyes closed |
+| `kvitunya-mood-2-not-great.png` | Not great: a small frown |
+| `kvitunya-mood-3-okay.png` | Okay: a straight mouth |
+| `kvitunya-mood-4-good.png` | Good: a smile |
+| `kvitunya-mood-5-great.png` | Great: laughing, eyes closed |
+
 ## App icon
 
 `nahadayka-app-icon-1024.png` is Kvitunya's face on lavender, 1024 × 1024 px. It is a full square with no rounded corners and no transparency, as iOS needs: the iPhone rounds the corners itself.
