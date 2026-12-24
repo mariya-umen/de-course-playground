@@ -12,7 +12,7 @@ Spacing (since 2026-12-21): every gap, padding and margin on a screen is `--spac
 
 Corners (since 2026-12-21): `--radius-5` tiny shapes (checkbox, stop icon, message tail), `--radius-10` small chips, `--radius-20` buttons, cards, messages, large chips, sheets and the tab bar mic, `--radius-full` avatars, icon buttons, mood faces and the stop button. The old prototype keeps its own corners.
 
-Mascot (since 2026-12-22): Kvitunya, the purple felt flower. Her poses and where each one goes are in `assets/mascot/kvitunya/README.md`. Pick the pose by the moment: listening when the app listens, happy for success, sleeping in the evening, calm everywhere else.
+Mascot (since 2026-12-22): Kvitunya, the purple felt flower. Her poses and where each one goes are in `assets/mascot/kvitunya/README.md`. Pick the pose by the moment: waving to greet, listening when the app listens, thinking while the AI works, surprised for oops moments, happy for success, sleeping in the evening, calm everywhere else. "How was your day" uses the five `kvitunya-mood-*` faces.
 
 Design values (sizes, stroke widths, spacing, coordinates, radii) are whole numbers only — no decimals or fractions. Round, don't use `0.5`-style values or em fractions.
 
@@ -20,7 +20,7 @@ Language: since 2026-12-17 English is the main language of the project, for all 
 
 Tone of voice in the app (all UI copy, push notifications, errors): friendly and always informal — address the user as «ти» (never «Ви»), short and warm, first person for Нагадайка. Friendly, not familiar: no slang, and button labels stay neutral and clear («Почати», not «Погнали»). Don't overload copy with extra meanings or jokes — if a phrase can be cut without losing meaning, cut it. No jokes about health or in errors/critical messages. When asked to "slightly rewrite" a text, keep its message exact. Approved phrases are not changed without a request. The mascot is called Квітуня; the product is Нагадайка. Details: docs/product-spec.md, section 3.1.
 
-Mascot imagery: no outline/stroke around the 3D flower — it is separated from the background only by a soft shadow (large blur, semi-transparent). Use `assets/mascot/nagadayka-3d-cutout.png` (transparent) on coloured backgrounds, not the white-background original.
+Mascot imagery: no outline or stroke around Kvitunya. Every pose except the meadow is a PNG cut-out with no background, so it goes on any surface. The old flower in `assets/mascot/nagadayka-*` belongs only to the old prototype (`screens/app.html`, `logo.html`); don't use it in new screens.
 
 Screens are built for mobile only; no desktop layouts. The Figma frames are 440 × 956 (file "DE", page "Нагадайка концепт"): HTML screens use those design pixels and scale to the phone width, and Figma is the source of truth for layout and copy.
 
