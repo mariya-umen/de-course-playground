@@ -4,7 +4,7 @@
 
 One source of truth, in this order: **Figma variables** → [`figma-variables.json`](../design/figma-variables.json) → `npm run tokens` → [`tokens.json`](../tokens.json) and [`tokens.css`](../src/styles/tokens.css) → [the prototype](../screens/app.html).
 
-For now the Figma file still has the old palette, so `figma-variables.json` is ahead of Figma until the two are synced.
+Figma was synced with `figma-variables.json` on 2026-12-29: the variables and the Nahadayka text styles match it. The old concept frames keep their colours but are no longer linked to variables.
 
 ## Rules
 
